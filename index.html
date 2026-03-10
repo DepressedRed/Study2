@@ -1,558 +1,1208 @@
-cat > /mnt/user-data/outputs/index.html << 'ENDHTML'
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رياضيات الصف العاشر - الجزء الثاني</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<title>رياضيات الصف العاشر - موقع الدراسة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1120;--card:#131d30;--card2:#1a2640;--blue:#3b82f6;--green:#10b981;--red:#ef4444;--gold:#f59e0b;--purple:#8b5cf6;--text:#e2e8f0;--muted:#64748b;--border:#1e3050}
+:root{--bg:#0a0f1e;--card:#111827;--card2:#1a2236;--accent:#f59e0b;--blue:#3b82f6;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;--text:#e2e8f0;--muted:#6b7280;--border:#1f2d45}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl}
 .screen{display:none}.screen.active{display:block}
-/* ---- LANDING ---- */
-#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(ellipse at 25% 35%,rgba(59,130,246,.13)0%,transparent 55%),radial-gradient(ellipse at 75% 70%,rgba(139,92,246,.1)0%,transparent 55%),var(--bg);position:relative;overflow:hidden}
-#landing::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018)1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018)1px,transparent 1px);background-size:48px 48px;pointer-events:none}
-.badge{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--gold);padding:8px 28px;border-radius:100px;font-size:.9rem;font-weight:700;margin-bottom:28px;letter-spacing:.04em}
-.land-title{font-family:'Cairo',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;text-align:center;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#93c5fd 45%,#c4b5fd 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
-.land-sub{color:var(--muted);font-size:1rem;text-align:center;margin-bottom:44px;max-width:480px;line-height:1.75}
-.units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;max-width:950px;width:100%;margin-bottom:36px}
-.ucard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
-.ucard::before{content:'';position:absolute;top:0;right:0;width:100%;height:3px;background:var(--uc);border-radius:16px 16px 0 0}
-.ucard:hover{transform:translateY(-5px);border-color:var(--uc);box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.ucard-icon{font-size:2rem;margin-bottom:12px;display:block}
-.ucard-num{font-size:.73rem;font-weight:700;color:var(--uc);margin-bottom:5px;letter-spacing:.07em}
-.ucard-name{font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:7px}
-.ucard-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:12px}
-.ucard-tags{display:flex;flex-wrap:wrap;gap:5px}
-.utag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:3px 9px;font-size:.72rem;color:var(--muted)}
-.stats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
-.stat-num{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:900;color:var(--gold);display:block}
-.stat-lbl{font-size:.77rem;color:var(--muted)}
-/* ---- UNIT ---- */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(ellipse at 30% 40%,rgba(59,130,246,.12) 0%,transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(139,92,246,.1) 0%,transparent 60%),var(--bg);position:relative;overflow:hidden}
+#landing::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.land-badge{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#f59e0b;padding:8px 28px;border-radius:100px;font-size:.9rem;font-weight:700;margin-bottom:32px}
+.land-title{font-family:'Cairo',sans-serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;text-align:center;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,#93c5fd 50%,#c4b5fd 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+.land-sub{color:var(--muted);font-size:1.05rem;text-align:center;margin-bottom:50px;max-width:500px;line-height:1.7}
+.units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;max-width:980px;width:100%;margin-bottom:40px}
+.unit-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.unit-card::before{content:'';position:absolute;top:0;right:0;width:100%;height:3px;background:var(--uc,#3b82f6);border-radius:16px 16px 0 0}
+.unit-card:hover{transform:translateY(-5px);border-color:var(--uc,#3b82f6);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.unit-icon{font-size:2.2rem;margin-bottom:14px;display:block}
+.unit-num{font-size:.75rem;font-weight:700;color:var(--uc,#3b82f6);margin-bottom:6px;letter-spacing:.06em}
+.unit-name{font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;color:#fff}
+.unit-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.unit-tags{display:flex;flex-wrap:wrap;gap:5px}
+.utag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:3px 9px;font-size:.73rem;color:var(--muted)}
+.stats-bar{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.stat-item{text-align:center}
+.stat-num{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:900;color:var(--accent);display:block}
+.stat-label{font-size:.78rem;color:var(--muted)}
 #unitPage{min-height:100vh}
-.topbar{background:linear-gradient(135deg,var(--card2),var(--card));border-bottom:1px solid var(--border);padding:24px 32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.back-btn{background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:9px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.88rem;transition:all .2s}
-.back-btn:hover{background:rgba(255,255,255,.13)}
-.topbar-info{flex:1}
-.topbar-title{font-family:'Cairo',sans-serif;font-size:1.6rem;font-weight:900;color:#fff}
-.topbar-sub{color:var(--muted);font-size:.85rem;margin-top:3px}
-.lessons-wrap{padding:32px;max-width:940px;margin:0 auto}
-.sec-title{font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:20px;color:#fff}
-.lcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 24px;margin-bottom:11px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:16px}
-.lcard:hover{border-color:var(--blue);background:var(--card2);transform:translateX(-4px)}
-.lcard-num{width:40px;height:40px;border-radius:9px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);font-size:.95rem;flex-shrink:0}
-.lcard-info{flex:1}
-.lcard-title{font-size:1rem;font-weight:600;color:#fff;margin-bottom:3px}
-.lcard-meta{font-size:.78rem;color:var(--muted)}
-/* ---- LESSON ---- */
+.unit-header{background:linear-gradient(135deg,var(--card2),var(--card));border-bottom:1px solid var(--border);padding:28px 36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.back-btn{background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:10px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:.9rem;transition:all .2s;display:flex;align-items:center;gap:6px}
+.back-btn:hover{background:rgba(255,255,255,.12)}
+.uhdr-info{flex:1}
+.uhdr-title{font-family:'Cairo',sans-serif;font-size:1.7rem;font-weight:900;color:#fff}
+.uhdr-sub{color:var(--muted);font-size:.88rem;margin-top:4px}
+.lessons-container{padding:36px;max-width:960px;margin:0 auto}
+.ls-title{font-family:'Cairo',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:22px;color:#fff}
+.lesson-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 26px;margin-bottom:12px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:18px}
+.lesson-card:hover{border-color:var(--blue);background:var(--card2);transform:translateX(-4px)}
+.lc-num{width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--blue);font-size:1rem;flex-shrink:0}
+.lc-info{flex:1}
+.lc-title{font-size:1.02rem;font-weight:600;color:#fff;margin-bottom:3px}
+.lc-meta{font-size:.79rem;color:var(--muted)}
+.lc-arrow{color:var(--muted);font-size:1.1rem}
 #lessonPage{min-height:100vh}
-.navbar{position:sticky;top:0;z-index:100;background:rgba(11,17,32,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;gap:14px}
-.nav-logo{font-family:'Cairo',sans-serif;font-weight:900;font-size:1rem;color:#fff;flex:1}
-.nav-logo span{color:var(--gold)}
-.lesson-hdr{background:var(--card);border-bottom:1px solid var(--border);padding:18px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lhdr-title{font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;flex:1}
-.score-row{display:flex;gap:10px}
-.sbadge{padding:5px 13px;border-radius:7px;font-size:.82rem;font-weight:700}
-.sbadge.g{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:var(--green)}
-.sbadge.r{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red)}
-.prog-wrap{max-width:860px;margin:18px auto 0;padding:0 28px}
-.prog-info{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.8rem;color:var(--muted)}
-.prog-bar{height:5px;background:rgba(255,255,255,.07);border-radius:100px;overflow:hidden}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:100px;transition:width .5s}
-.qwrap{max-width:860px;margin:24px auto;padding:0 28px}
-/* Question box */
-.qbox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;animation:fadeUp .3s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.qnum{font-size:.76rem;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:10px}
-.qbadge{display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:5px;margin-bottom:12px;font-weight:600}
-.qbadge.mcq{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.2)}
-.qbadge.tf{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.2)}
-.qbadge.fill{background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.2)}
-/* QUESTION TEXT - bigger, clear Arabic math */
-.qtext{font-size:1.22rem;font-weight:500;line-height:1.85;color:#fff;margin-bottom:22px;direction:rtl}
-.qtext .math{font-family:'Tajawal',sans-serif;font-weight:700;color:#93c5fd;font-size:1.05em}
-/* OPTIONS */
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.08);border-radius:11px;padding:14px 18px;cursor:pointer;transition:all .2s;font-size:1rem;color:var(--text);text-align:right;display:flex;align-items:center;gap:11px;direction:rtl}
-.opt:hover:not(.dis){background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.35)}
-.opt.sel{border-color:var(--blue);background:rgba(59,130,246,.13)}
-.opt.ok{border-color:var(--green)!important;background:rgba(16,185,129,.13)!important}
-.opt.bad{border-color:var(--red)!important;background:rgba(239,68,68,.1)!important}
-.opt.dis{cursor:default}
-.oltr{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;color:var(--muted)}
-.opt.ok .oltr{background:var(--green);color:#fff}
-.opt.bad .oltr{background:var(--red);color:#fff}
-/* T/F */
-.tf-btns{display:flex;gap:12px}
-.tfb{flex:1;padding:15px;border-radius:11px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;color:var(--text);transition:all .2s;text-align:center}
-.tfb:hover:not(.dis){background:rgba(59,130,246,.09);border-color:rgba(59,130,246,.35)}
-.tfb.sel{border-color:var(--blue);background:rgba(59,130,246,.13)}
-.tfb.ok{border-color:var(--green)!important;background:rgba(16,185,129,.13)!important;color:var(--green)}
-.tfb.bad{border-color:var(--red)!important;background:rgba(239,68,68,.1)!important;color:var(--red)}
-/* FILL */
-.fill-inp{width:100%;background:rgba(255,255,255,.05);border:2px solid var(--border);border-radius:11px;padding:14px 18px;color:#fff;font-family:'Tajawal',sans-serif;font-size:1.05rem;outline:none;transition:border-color .2s;direction:rtl}
-.fill-inp:focus{border-color:var(--blue)}
-.fill-inp.ok{border-color:var(--green);background:rgba(16,185,129,.08)}
-.fill-inp.bad{border-color:var(--red);background:rgba(239,68,68,.06)}
-.correct-ans{margin-top:8px;font-size:.85rem;color:var(--green);font-weight:600}
-/* FEEDBACK */
-.fb{margin-top:14px;padding:13px 17px;border-radius:9px;font-size:.93rem;line-height:1.65;display:none}
-.fb.show{display:block;animation:fadeUp .25s ease}
-.fb.ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#6ee7b7}
-.fb.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#fca5a5}
-.fb.hint{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#fde68a}
-/* ACTION BUTTONS */
-.act-btns{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
-.btn-check{background:linear-gradient(135deg,var(--blue),#6366f1);color:#fff;border:none;padding:13px 30px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 18px rgba(59,130,246,.3)}
-.btn-check:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,130,246,.42)}
-.btn-next{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:13px 28px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:600;cursor:pointer;transition:all .2s}
-.btn-next:hover{background:rgba(255,255,255,.09)}
-.btn-hint{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.25);padding:13px 20px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,15,30,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:13px 36px;display:flex;align-items:center;gap:14px}
+.nav-logo{font-family:'Cairo',sans-serif;font-weight:900;font-size:1.05rem;color:#fff;flex:1}
+.nav-logo span{color:var(--accent)}
+.lesson-header{background:var(--card);border-bottom:1px solid var(--border);padding:22px 36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lhdr-title{font-family:'Cairo',sans-serif;font-size:1.35rem;font-weight:800;color:#fff;flex:1}
+.score-display{display:flex;gap:12px;align-items:center}
+.score-badge{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green);padding:5px 14px;border-radius:8px;font-size:.83rem;font-weight:700}
+.wrong-badge{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:5px 14px;border-radius:8px;font-size:.83rem;font-weight:700}
+.progress-wrap{max-width:880px;margin:22px auto 0;padding:0 36px}
+.progress-info{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.83rem;color:var(--muted)}
+.progress-bar{height:5px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:100px;transition:width .5s ease}
+.question-area{max-width:880px;margin:28px auto;padding:0 36px}
+.question-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:18px;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.q-number{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:12px}
+.q-type-badge{display:inline-block;font-size:.73rem;padding:3px 11px;border-radius:5px;margin-bottom:14px;font-weight:600}
+.type-mcq{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.2)}
+.type-tf{background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.2)}
+.type-fill{background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.2)}
+.q-text{font-size:1.15rem;font-weight:500;line-height:1.7;color:#fff;margin-bottom:24px}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.08);border-radius:11px;padding:14px 18px;cursor:pointer;transition:all .2s;font-size:.97rem;color:var(--text);text-align:right;display:flex;align-items:center;gap:11px}
+.option:hover:not(.disabled){background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.3)}
+.option.selected{border-color:var(--blue);background:rgba(59,130,246,.12)}
+.option.correct{border-color:var(--green)!important;background:rgba(16,185,129,.12)!important}
+.option.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.1)!important}
+.option.disabled{cursor:default}
+.opt-letter{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;color:var(--muted)}
+.option.correct .opt-letter{background:var(--green);color:#fff}
+.option.wrong .opt-letter{background:var(--red);color:#fff}
+.fill-input{width:100%;background:rgba(255,255,255,.05);border:2px solid var(--border);border-radius:11px;padding:14px 18px;color:#fff;font-family:'Tajawal',sans-serif;font-size:1rem;outline:none;transition:border-color .2s;direction:rtl}
+.fill-input:focus{border-color:var(--blue)}
+.fill-input.correct{border-color:var(--green);background:rgba(16,185,129,.08)}
+.fill-input.wrong{border-color:var(--red);background:rgba(239,68,68,.06)}
+.tf-buttons{display:flex;gap:12px}
+.tf-btn{flex:1;padding:14px;border-radius:11px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);cursor:pointer;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:600;color:var(--text);transition:all .2s}
+.tf-btn:hover:not(.disabled){background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.3)}
+.tf-btn.selected{border-color:var(--blue);background:rgba(59,130,246,.12)}
+.tf-btn.correct{border-color:var(--green)!important;background:rgba(16,185,129,.12)!important;color:var(--green)}
+.tf-btn.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.1)!important;color:var(--red)}
+.feedback-box{margin-top:14px;padding:13px 17px;border-radius:9px;font-size:.93rem;line-height:1.6;display:none}
+.feedback-box.show{display:block;animation:fadeIn .25s ease}
+.feedback-box.correct{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#6ee7b7}
+.feedback-box.wrong{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#fca5a5}
+.action-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+.btn-check{background:linear-gradient(135deg,var(--blue),#6366f1);color:#fff;border:none;padding:13px 30px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,.3)}
+.btn-check:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,.4)}
+.btn-next{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:13px 30px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-next:hover{background:rgba(255,255,255,.08)}
+.btn-hint{background:rgba(245,158,11,.1);color:var(--accent);border:1px solid rgba(245,158,11,.25);padding:13px 22px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
 .btn-hint:hover{background:rgba(245,158,11,.18)}
-/* RESULTS */
 #resultsPage{min-height:100vh}
-.res-wrap{max-width:660px;margin:44px auto;padding:0 28px;text-align:center}
-.res-icon{font-size:4.5rem;margin-bottom:16px}
-.res-title{font-family:'Cairo',sans-serif;font-size:1.85rem;font-weight:900;color:#fff;margin-bottom:8px}
-.res-sub{color:var(--muted);font-size:.97rem;margin-bottom:32px;line-height:1.65}
-.score-circle{width:145px;height:145px;border-radius:50%;border:4px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 32px;background:var(--card);box-shadow:0 0 48px rgba(59,130,246,.2)}
-.score-pct{font-family:'Cairo',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold)}
-.score-lbl{color:var(--muted);font-size:.76rem}
-.res-stats{display:flex;gap:12px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
-.rstat{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:13px 20px;text-align:center;min-width:105px}
-.rstat-num{font-family:'Cairo',sans-serif;font-size:1.65rem;font-weight:900;display:block}
-.rstat-lbl{font-size:.76rem;color:var(--muted);margin-top:2px}
-.res-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn-restart{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:13px 28px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s}
+.results-screen{max-width:680px;margin:50px auto;padding:0 36px;text-align:center}
+.results-icon{font-size:4.5rem;margin-bottom:18px}
+.results-title{font-family:'Cairo',sans-serif;font-size:1.9rem;font-weight:900;color:#fff;margin-bottom:10px}
+.results-sub{color:var(--muted);font-size:.98rem;margin-bottom:36px;line-height:1.6}
+.score-circle{width:150px;height:150px;border-radius:50%;border:4px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 36px;background:var(--card);box-shadow:0 0 50px rgba(59,130,246,.2)}
+.score-pct{font-family:'Cairo',sans-serif;font-size:2.6rem;font-weight:900;color:var(--accent)}
+.score-lbl{color:var(--muted);font-size:.78rem}
+.results-stats{display:flex;gap:14px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
+.res-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 22px;text-align:center;min-width:110px}
+.res-stat-num{font-family:'Cairo',sans-serif;font-size:1.7rem;font-weight:900;display:block}
+.res-stat-lbl{font-size:.78rem;color:var(--muted);margin-top:3px}
+.results-actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.btn-restart{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:13px 30px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .2s}
 .btn-restart:hover{transform:translateY(-2px)}
-.btn-back{background:var(--card);color:var(--text);border:1px solid var(--border);padding:13px 26px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}
-.btn-back:hover{background:rgba(255,255,255,.09)}
-.rev-wrap{max-width:860px;margin:0 auto 50px;padding:0 28px}
-.rev-title{font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:14px}
-.rev-item{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:14px 17px;margin-bottom:9px;display:flex;align-items:flex-start;gap:11px}
-.rev-icon{font-size:1.05rem;flex-shrink:0;margin-top:2px}
-.rev-q{font-size:.87rem;color:var(--text);line-height:1.55;margin-bottom:3px}
-.rev-a{font-size:.8rem;color:var(--muted)}.rev-a.c{color:var(--green)}.rev-a.w{color:var(--red)}
-/* Scrollbar */
+.btn-menu2{background:var(--card);color:var(--text);border:1px solid var(--border);padding:13px 28px;border-radius:11px;font-family:'Tajawal',sans-serif;font-size:.97rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-menu2:hover{background:rgba(255,255,255,.08)}
+.summary-wrap{max-width:880px;margin:0 auto 50px;padding:0 36px}
+.sum-title{font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:14px}
+.rev-item{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:14px 18px;margin-bottom:9px;display:flex;align-items:flex-start;gap:12px}
+.rev-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px}
+.rev-q{font-size:.88rem;color:var(--text);line-height:1.5;margin-bottom:3px}
+.rev-a{font-size:.8rem;color:var(--muted)}
+.rev-a.c{color:var(--green)}.rev-a.w{color:var(--red)}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
-@media(max-width:600px){.topbar,.lesson-hdr,.navbar{padding:13px 16px}.qwrap,.lessons-wrap,.prog-wrap,.rev-wrap,.res-wrap{padding:0 14px}.qtext{font-size:1.05rem}.units-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.lesson-header,.unit-header,.navbar{padding:14px 18px}.question-area,.lessons-container,.progress-wrap,.summary-wrap,.results-screen{padding:0 16px}.q-text{font-size:1rem}.units-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- LANDING -->
+<!-- ========== LANDING ========== -->
+
 <div id="landing" class="screen active">
-  <div class="badge">📚 رياضيات الصف العاشر — الجزء الثاني</div>
+  <div class="land-badge">📚 رياضيات الصف العاشر — الجزء الثاني</div>
   <h1 class="land-title">موقع الدراسة التفاعلي</h1>
-  <p class="land-sub">اختر وحدة دراسية وابدأ المراجعة. الأسئلة مبنية على محتوى الكتاب المدرسي الفلسطيني.</p>
+  <p class="land-sub">اختر وحدة دراسية وابدأ الاختبار التفاعلي. أكثر من 600 سؤال بأشكال متنوعة.</p>
   <div class="units-grid">
-    <div class="ucard" style="--uc:#3b82f6" onclick="openUnit(0)">
-      <span class="ucard-icon">📐</span>
-      <div class="ucard-num">الوحدة الرابعة</div>
-      <div class="ucard-name">الاقترانات المثلثية</div>
-      <div class="ucard-desc">الزوايا الموجهة، القياس الستيني والدائري، الاقترانات المثلثية، التمثيل البياني، المتطابقات والمعادلات.</div>
-      <div class="ucard-tags">
-        <span class="utag">الوضع القياسي</span><span class="utag">قياس الزوايا</span><span class="utag">الاقترانات</span><span class="utag">التمثيل البياني</span><span class="utag">المتطابقات</span>
+    <div class="unit-card" style="--uc:#3b82f6" onclick="openUnit(0)">
+      <span class="unit-icon">📐</span>
+      <div class="unit-num">الوحدة الرابعة</div>
+      <div class="unit-name">الاقترانات المثلثية</div>
+      <div class="unit-desc">الزوايا الموجهة، القياس الستيني والدائري، الاقترانات المثلثية، التمثيل البياني، المتطابقات والمعادلات.</div>
+      <div class="unit-tags">
+        <span class="utag">الوضع القياسي</span><span class="utag">قياس الزوايا</span><span class="utag">sin/cos/tan</span><span class="utag">المتطابقات</span>
       </div>
     </div>
-    <div class="ucard" style="--uc:#10b981" onclick="openUnit(1)">
-      <span class="ucard-icon">📏</span>
-      <div class="ucard-num">الوحدة الخامسة</div>
-      <div class="ucard-name">الهندسة</div>
-      <div class="ucard-desc">الإنشاءات الهندسية بالبركار والمسطرة، المثلث وخصائصه، المضلعات المنتظمة، تكافؤ الأشكال.</div>
-      <div class="ucard-tags">
-        <span class="utag">إنشاءات (١)</span><span class="utag">إنشاءات (٢)</span><span class="utag">المثلث</span><span class="utag">مضلعات منتظمة</span><span class="utag">تكافؤ</span>
+    <div class="unit-card" style="--uc:#10b981" onclick="openUnit(1)">
+      <span class="unit-icon">📏</span>
+      <div class="unit-num">الوحدة الخامسة</div>
+      <div class="unit-name">الهندسة</div>
+      <div class="unit-desc">الإنشاءات الهندسية، المثلث، المضلعات المنتظمة، تكافؤ الأشكال الهندسية.</div>
+      <div class="unit-tags">
+        <span class="utag">إنشاءات هندسية</span><span class="utag">المثلث</span><span class="utag">مضلعات</span><span class="utag">تكافؤ</span>
       </div>
     </div>
-    <div class="ucard" style="--uc:#f59e0b" onclick="openUnit(2)">
-      <span class="ucard-icon">💰</span>
-      <div class="ucard-num">الوحدة السادسة</div>
-      <div class="ucard-name">الرياضيات المالية</div>
-      <div class="ucard-desc">الأسهم والقيم الاسمية والسوقية، السندات والكوبونات والفوائد، التأمين والأقساط.</div>
-      <div class="ucard-tags">
+    <div class="unit-card" style="--uc:#f59e0b" onclick="openUnit(2)">
+      <span class="unit-icon">💰</span>
+      <div class="unit-num">الوحدة السادسة</div>
+      <div class="unit-name">الرياضيات المالية</div>
+      <div class="unit-desc">الأسهم والقيمة السوقية والاسمية، السندات والكوبون والفوائد، أنواع التأمين والأقساط.</div>
+      <div class="unit-tags">
         <span class="utag">الأسهم</span><span class="utag">السندات</span><span class="utag">التأمين</span>
       </div>
     </div>
   </div>
-  <div class="stats">
-    <div style="text-align:center"><span class="stat-num">3</span><div class="stat-lbl">وحدات دراسية</div></div>
-    <div style="text-align:center"><span class="stat-num">13</span><div class="stat-lbl">درساً</div></div>
-    <div style="text-align:center"><span class="stat-num">+1300</span><div class="stat-lbl">سؤال تفاعلي</div></div>
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">وحدات دراسية</span></div>
+    <div class="stat-item"><span class="stat-num">11</span><span class="stat-label">دروس</span></div>
+    <div class="stat-item"><span class="stat-num">+700</span><span class="stat-label">سؤال تفاعلي</span></div>
   </div>
 </div>
 
-<!-- UNIT PAGE -->
+<!-- ========== UNIT PAGE ========== -->
+
 <div id="unitPage" class="screen">
-  <div class="topbar">
+  <div class="unit-header">
     <button class="back-btn" onclick="showLanding()">&#8592; الرئيسية</button>
-    <div class="topbar-info">
-      <div class="topbar-title" id="uTitle"></div>
-      <div class="topbar-sub">اختر درساً للبدء</div>
+    <div class="uhdr-info">
+      <div class="uhdr-title" id="uTitle"></div>
+      <div class="uhdr-sub" id="uSub">اختر درساً للبدء</div>
     </div>
   </div>
-  <div class="lessons-wrap">
-    <div class="sec-title">📖 دروس الوحدة</div>
+  <div class="lessons-container">
+    <div class="ls-title">📖 دروس الوحدة</div>
     <div id="lessonsList"></div>
   </div>
 </div>
 
-<!-- LESSON PAGE -->
+<!-- ========== LESSON PAGE ========== -->
+
 <div id="lessonPage" class="screen">
   <div class="navbar">
     <div class="nav-logo">رياضيات <span>عاشر</span></div>
-    <button class="back-btn" onclick="goUnit()" style="margin:0">&#8592; الوحدة</button>
+    <button class="back-btn" onclick="showUnit()" style="margin:0">&#8592; الوحدة</button>
   </div>
-  <div class="lesson-hdr">
+  <div class="lesson-header">
     <div class="lhdr-title" id="lTitle"></div>
-    <div class="score-row">
-      <div class="sbadge g" id="sBadge">✓ 0</div>
-      <div class="sbadge r" id="wBadge">✗ 0</div>
+    <div class="score-display">
+      <div class="score-badge" id="sBadge">✓ 0</div>
+      <div class="wrong-badge" id="wBadge">✗ 0</div>
     </div>
   </div>
-  <div class="prog-wrap">
-    <div class="prog-info"><span id="qCtr">السؤال 1</span><span id="qPct">0%</span></div>
-    <div class="prog-bar"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+  <div class="progress-wrap">
+    <div class="progress-info"><span id="qCtr">السؤال 1</span><span id="qPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
   </div>
-  <div class="qwrap" id="qArea"></div>
+  <div class="question-area" id="qArea"></div>
 </div>
 
-<!-- RESULTS PAGE -->
+<!-- ========== RESULTS PAGE ========== -->
+
 <div id="resultsPage" class="screen">
   <div class="navbar">
     <div class="nav-logo">رياضيات <span>عاشر</span></div>
     <button class="back-btn" onclick="showLanding()" style="margin:0">&#8592; الرئيسية</button>
   </div>
-  <div class="res-wrap">
-    <div class="res-icon" id="rIcon">🏆</div>
-    <div class="res-title" id="rTitle">أحسنت!</div>
-    <div class="res-sub" id="rSub"></div>
+  <div class="results-screen">
+    <div class="results-icon" id="rIcon">🏆</div>
+    <div class="results-title" id="rTitle">أحسنت!</div>
+    <div class="results-sub" id="rSub">لقد أتممت الاختبار</div>
     <div class="score-circle">
       <div class="score-pct" id="rPct">0%</div>
       <div class="score-lbl">نتيجتك</div>
     </div>
-    <div class="res-stats">
-      <div class="rstat"><span class="rstat-num" style="color:var(--green)" id="rC">0</span><div class="rstat-lbl">صحيحة</div></div>
-      <div class="rstat"><span class="rstat-num" style="color:var(--red)" id="rW">0</span><div class="rstat-lbl">خاطئة</div></div>
-      <div class="rstat"><span class="rstat-num" style="color:var(--blue)" id="rT">0</span><div class="rstat-lbl">المجموع</div></div>
+    <div class="results-stats">
+      <div class="res-stat"><span class="res-stat-num" style="color:var(--green)" id="rC">0</span><div class="res-stat-lbl">صحيحة</div></div>
+      <div class="res-stat"><span class="res-stat-num" style="color:var(--red)" id="rW">0</span><div class="res-stat-lbl">خاطئة</div></div>
+      <div class="res-stat"><span class="res-stat-num" style="color:var(--blue)" id="rT">0</span><div class="res-stat-lbl">المجموع</div></div>
     </div>
-    <div class="res-btns">
+    <div class="results-actions">
       <button class="btn-restart" onclick="restartLesson()">🔁 أعد الاختبار</button>
-      <button class="btn-back" onclick="goUnit()">📚 دروس أخرى</button>
-      <button class="btn-back" onclick="showLanding()">🏠 الرئيسية</button>
+      <button class="btn-menu2" onclick="showUnit()">📚 دروس أخرى</button>
+      <button class="btn-menu2" onclick="showLanding()">🏠 الرئيسية</button>
     </div>
   </div>
-  <div class="rev-wrap">
-    <div class="rev-title">📋 مراجعة الإجابات</div>
-    <div id="revArea"></div>
-  </div>
+  <div class="summary-wrap" id="revArea"></div>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════
-//  QUESTION DATA  (m=اختيار متعدد  b=صح/خطأ  f=فراغ)
-//  الرموز الرياضية تُكتب كنص عربي واضح: جتا، جا، ظا
-//  الأسس تُكتب: ² = تربيع، ³ = تكعيب أو (n)
-//  الزاوية: θ تُكتب بالحرف ح أو هـ للوضوح
-// ═══════════════════════════════════════════════════════════
-var DATA=[
- // ══════════════════════════════════════════════════════════
- // الوحدة الرابعة: الاقترانات المثلثية
- // ══════════════════════════════════════════════════════════
- {name:'الاقترانات المثلثية',num:'الوحدة الرابعة',lessons:[
+// =====================================================================
+// DATA — sin/cos/tan notation used throughout (Arabic context)
+// =====================================================================
+var DATA = [
+  // ==============================
+  // UNIT 4: الاقترانات المثلثية
+  // ==============================
+  { name:'الاقترانات المثلثية', num:'الوحدة الرابعة', lessons:[
+    // LESSON 1
+    { title:'الزاوية في الوضع القياسي', num:'الدرس الأول', qs:[
+      {t:'m',q:'الزاوية الموجهة تكون موجبة إذا كان اتجاه الدوران:',o:['مع عقارب الساعة','عكس عقارب الساعة','للأعلى','للأسفل'],a:1,e:'الزاوية الموجهة موجبة عند الدوران عكس عقارب الساعة.'},
+      {t:'m',q:'الزاوية الموجهة تكون سالبة إذا كان اتجاه الدوران:',o:['عكس عقارب الساعة','مع عقارب الساعة','للأعلى','عشوائياً'],a:1,e:'الزاوية الموجهة سالبة عند الدوران مع عقارب الساعة.'},
+      {t:'m',q:'الزاوية في الوضع القياسي: رأسها في نقطة الأصل وضلع ابتدائها على:',o:['المحور الصادي الموجب','المحور السيني الموجب','نقطة (1,1)','المحور السيني السالب'],a:1,e:'ضلع الابتداء على محور السينات الموجب.'},
+      {t:'m',q:'محورا الإحداثيات يقسمان المستوى إلى كم ربع؟',o:['2','3','4','6'],a:2,e:'يُقسّم المستوى إلى 4 أرباع.'},
+      {t:'m',q:'الزاوية 120° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'120° بين 90° و180° أي الربع الثاني.'},
+      {t:'m',q:'الزاوية 225° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'225° بين 180° و270° أي الربع الثالث.'},
+      {t:'m',q:'الزاوية -300° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'-300°+360°=60° وهي في الربع الأول.'},
+      {t:'m',q:'الزاوية 320° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'320° بين 270° و360° أي الربع الرابع.'},
+      {t:'m',q:'الزاوية الربعية ينطبق ضلع انتهائها على:',o:['داخل ربع','أحد المحورين','نقطة الأصل','الربع الثاني فقط'],a:1,e:'الزاوية الربعية ضلع انتهائها على أحد المحورين.'},
+      {t:'m',q:'أي من هذه الزوايا ربعية؟',o:['45°','90°','135°','160°'],a:1,e:'90° ربعية لأن ضلع انتهائها على محور الصادات الموجب.'},
+      {t:'f',q:'الزاوية -60° تقع في الربع ____.',a:'الرابع',e:'-60°+360°=300° وهي في الربع الرابع.'},
+      {t:'f',q:'الزاوية 570° (بعد طرح دورة كاملة) تقع في الربع ____.',a:'الثالث',e:'570°-360°=210° في الربع الثالث.'},
+      {t:'b',q:'الزاوية 180° زاوية ربعية.',a:true,e:'نعم، ضلع انتهائها على محور السينات السالب.'},
+      {t:'b',q:'يمكن أن تكون الزاوية الموجهة قيمتها أكبر من 360°.',a:true,e:'نعم، يمكن أن تكون أكبر من 360° وتدور أكثر من دورة.'},
+      {t:'m',q:'الزاوية 90° ضلع انتهائها ينطبق على:',o:['محور السينات الموجب','محور الصادات الموجب','محور السينات السالب','محور الصادات السالب'],a:1,e:'90° ضلع انتهائها على محور الصادات الموجب.'},
+      {t:'m',q:'الزاوية 270° ضلع انتهائها ينطبق على:',o:['محور الصادات الموجب','محور السينات السالب','محور الصادات السالب','محور السينات الموجب'],a:2,e:'270° ضلع انتهائها على محور الصادات السالب.'},
+      {t:'m',q:'الزاوية 400° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'400°-360°=40° في الربع الأول.'},
+      {t:'m',q:'اتجاه الدوران الموجب هو:',o:['مع عقارب الساعة','عكس عقارب الساعة','للأعلى','للأسفل'],a:1,e:'الدوران الموجب عكس عقارب الساعة.'},
+      {t:'f',q:'ضلع ابتداء الزاوية في الوضع القياسي على المحور ____ الموجب.',a:'السيني',e:'على محور السينات الموجب.'},
+      {t:'b',q:'الزاوية 360° وزاوية 0° لهما نفس ضلع الانتهاء.',a:true,e:'نعم، كلتاهما تنتهي عند محور السينات الموجب.'},
+      {t:'m',q:'الزاوية 750° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'750°-2×360°=30° في الربع الأول.'},
+      {t:'m',q:'الزاوية -200° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'-200°+360°=160° في الربع الثاني.'},
+      {t:'m',q:'الزاوية 720° تكافئ الزاوية:',o:['0°','90°','180°','360°'],a:0,e:'720°=2×360° تكافئ 0°.'},
+      {t:'f',q:'الزاوية -45° تقع في الربع ____.',a:'الرابع',e:'-45°+360°=315° في الربع الرابع.'},
+      {t:'b',q:'الزاوية -45° وزاوية 315° لهما نفس ضلع الانتهاء.',a:true,e:'نعم، -45°+360°=315°.'},
+      {t:'m',q:'إذا كانت 180° < θ < 270°، ضلع انتهاء θ في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'الربع الثالث يمتد من 180° إلى 270°.'},
+      {t:'m',q:'الزاوية -90° ضلع انتهائها على:',o:['محور الصادات الموجب','محور السينات السالب','محور الصادات السالب','محور السينات الموجب'],a:2,e:'-90° ضلع انتهائها على محور الصادات السالب.'},
+      {t:'f',q:'رأس الزاوية في الوضع القياسي عند النقطة (____,____).',a:'0,0',e:'رأسها عند نقطة الأصل (0,0).'},
+      {t:'m',q:'الزاوية 150° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'150° بين 90° و180° في الربع الثاني.'},
+      {t:'b',q:'الزاوية التي قياسها صفر ربعية.',a:true,e:'نعم، ضلع انتهائها ينطبق على محور السينات الموجب.'},
+      {t:'m',q:'الزاوية 1000° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'1000°-2×360°=280° في الربع الرابع.'},
+      {t:'m',q:'الزاوية -150° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'-150°+360°=210° في الربع الثالث.'},
+      {t:'f',q:'إذا كانت 270° < θ < 360°، فإن θ في الربع ____.',a:'الرابع',e:'الربع الرابع بين 270° و360°.'},
+      {t:'m',q:'رأس الزاوية الموجهة يقع عند:',o:['(1,0)','(0,1)','(0,0)','أي نقطة'],a:2,e:'رأس الزاوية دائماً عند نقطة الأصل في الوضع القياسي.'},
+      {t:'b',q:'الزاوية التي قياسها -270° تكافئ الزاوية 90°.',a:true,e:'نعم، -270°+360°=90°.'},
+      {t:'f',q:'الزاوية -330° تقع في الربع ____.',a:'الأول',e:'-330°+360°=30° في الربع الأول.'},
+      {t:'m',q:'في الربع الثالث إشارة كل من x وy:',o:['x موجب y موجب','x سالب y موجب','x سالب y سالب','x موجب y سالب'],a:2,e:'في الربع الثالث كلاهما سالبان.'},
+      {t:'m',q:'في الربع الرابع:',o:['x موجب y موجب','x سالب y موجب','x سالب y سالب','x موجب y سالب'],a:3,e:'في الربع الرابع x موجب وy سالب.'},
+      {t:'f',q:'عدد الأرباع في المستوى الديكارتي = ____.',a:'4',e:'يوجد 4 أرباع.'},
+      {t:'m',q:'الزاوية -270° ضلع انتهائها ينطبق على:',o:['محور السينات الموجب','محور الصادات الموجب','محور السينات السالب','محور الصادات السالب'],a:1,e:'-270°+360°=90° على محور الصادات الموجب.'},
+      {t:'b',q:'الزاوية 180° ضلع انتهائها على محور السينات.',a:true,e:'نعم، على محور السينات السالب.'},
+      {t:'m',q:'الزاوية التي قياسها 260° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'260° بين 180° و270° أي الربع الثالث.'},
+      {t:'m',q:'أي هذه الزوايا في الربع الثاني؟',o:['30°','100°','250°','320°'],a:1,e:'100° بين 90° و180° في الربع الثاني.'},
+      {t:'f',q:'الزاوية 390° تكافئ الزاوية ____.',a:'30°',e:'390°-360°=30°.'},
+      {t:'b',q:'الزاوية الربعية يمكن أن يكون قياسها 270°.',a:true,e:'نعم، 270° ربعية.'},
+      {t:'m',q:'ضلع ابتداء وضلع انتهاء الزاوية الموجهة:',o:['ضلع واحد فقط','ضلعان مختلفان','ضلع واحد ونقطة','نقطتان'],a:1,e:'الزاوية الموجهة لها ضلع ابتداء وضلع انتهاء.'},
+      {t:'f',q:'اتجاه الدوران السالب للزوايا هو ____ عقارب الساعة.',a:'مع',e:'الدوران السالب مع عقارب الساعة.'},
+      {t:'m',q:'إذا كانت 0° < θ < 90° فإن ضلع انتهائها في الربع:',o:['الثاني','الثالث','الأول','الرابع'],a:2,e:'الربع الأول.'},
+      {t:'m',q:'الزاوية 500° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'500°-360°=140° في الربع الثاني.'},
+      {t:'f',q:'الزاوية 300° تقع في الربع ____.',a:'الرابع',e:'300° بين 270° و360°.'},
+      {t:'b',q:'يمكن أن تكون قيمة الزاوية الموجهة أصغر من -360°.',a:true,e:'نعم، يمكن أن تدور أكثر من دورة عكسية.'},
+      {t:'m',q:'كم دورة كاملة تعادل الزاوية 540°؟',o:['1','1.5','2','3'],a:1,e:'540°÷360°=1.5 دورة.'},
+      {t:'m',q:'الزاوية -45° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'-45°+360°=315° في الربع الرابع.'},
+      {t:'m',q:'الزاوية 135° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'135° بين 90° و180°.'},
+      {t:'f',q:'الزاوية 250° تقع في الربع ____.',a:'الثالث',e:'250° بين 180° و270°.'},
+      {t:'b',q:'الزاوية 45° في الوضع القياسي ربعية.',a:false,e:'خطأ، ضلع انتهائها داخل الربع الأول وليس على المحور.'},
+      {t:'f',q:'الزاوية -130° تقع في الربع ____.',a:'الثالث',e:'-130°+360°=230° في الربع الثالث.'},
+      {t:'m',q:'الزاوية 390° تكافئ:',o:['30°','60°','90°','120°'],a:0,e:'390°-360°=30°.'},
+      {t:'m',q:'في الوضع القياسي رأس الزاوية في:',o:['الربع الأول','الربع الثاني','نقطة الأصل','أي نقطة'],a:2,e:'رأسها في نقطة الأصل (0,0).'},
+      {t:'b',q:'الزاوية 90° < θ < 180° ضلع انتهائها في الربع الثاني.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية التي قياسها -360° تكافئ الزاوية ____.',a:'0°',e:'-360°+360°=0°.'},
+      {t:'m',q:'الزاوية -250° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'-250°+360°=110° في الربع الثاني.'},
+      {t:'b',q:'كل زاوية ربعية ضلع انتهائها على محور إحداثيات.',a:true,e:'نعم، هذا تعريف الزاوية الربعية.'},
+      {t:'m',q:'الزاوية 450° تقع ضلع انتهائها في الربع/على المحور:',o:['الأول','محور الصادات الموجب','الثاني','الرابع'],a:1,e:'450°-360°=90° على محور الصادات الموجب.'},
+      {t:'f',q:'الربع الذي يحتوي الزاوية -40° هو الربع ____.',a:'الرابع',e:'-40°+360°=320° في الربع الرابع.'},
+      {t:'m',q:'أي زاوية مما يلي في الربع الرابع؟',o:['30°','120°','240°','300°'],a:3,e:'300° بين 270° و360°.'},
+      {t:'b',q:'الأرباع ترتب في المستوى الديكارتي عكس عقارب الساعة.',a:true,e:'نعم.'},
+      {t:'m',q:'الزاوية -180° ضلع انتهائها ينطبق على:',o:['محور الصادات الموجب','محور السينات السالب','محور الصادات السالب','محور السينات الموجب'],a:1,e:'-180°+360°=180° على محور السينات السالب.'},
+      {t:'f',q:'الزاوية 210° تقع في الربع ____.',a:'الثالث',e:'210° بين 180° و270°.'},
+      {t:'m',q:'الزاوية التي قياسها 250° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'250° في الربع الثالث.'},
+      {t:'b',q:'يمكن أن تكون الزاوية في الوضع القياسي سالبة.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية -270° تكافئ الزاوية ____.',a:'90°',e:'-270°+360°=90°.'},
+      {t:'m',q:'أي الزوايا التالية تقع في الربع الثالث؟',o:['50°','100°','240°','310°'],a:2,e:'240° بين 180° و270°.'},
+      {t:'m',q:'الزاوية 0° ضلع انتهائها على:',o:['محور السينات الموجب','محور الصادات الموجب','محور السينات السالب','نقطة الأصل'],a:0,e:'ضلع انتهاء 0° على محور السينات الموجب.'},
+      {t:'f',q:'الزاوية 330° تقع في الربع ____.',a:'الرابع',e:'330° بين 270° و360°.'},
+      {t:'m',q:'الزاوية التي قياسها -120° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'-120°+360°=240° في الربع الثالث.'},
+      {t:'b',q:'الزاوية 270° زاوية ربعية.',a:true,e:'نعم.'},
+      {t:'m',q:'الزاوية 175° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'175° بين 90° و180°.'},
+      {t:'f',q:'الزاوية 315° تقع في الربع ____.',a:'الرابع',e:'315° بين 270° و360°.'},
+      {t:'m',q:'في الربع الأول إشارة كل من x وy:',o:['x موجب y موجب','x سالب y موجب','x سالب y سالب','x موجب y سالب'],a:0,e:'في الربع الأول كلاهما موجبان.'},
+      {t:'b',q:'الزاوية 90° وزاوية 450° لهما نفس ضلع الانتهاء.',a:true,e:'نعم، 450°-360°=90°.'},
+      {t:'f',q:'الزاوية التي قياسها -90° ضلع انتهائها على المحور ____ ____.',a:'الصادات السالب',e:'على محور الصادات السالب.'},
+      {t:'m',q:'الزاوية 289° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'289° بين 270° و360°.'},
+      {t:'f',q:'الزاوية 415° تكافئ الزاوية ____.',a:'55°',e:'415°-360°=55°.'},
+      {t:'m',q:'الزاوية -30° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'-30°+360°=330° في الربع الرابع.'},
+      {t:'f',q:'الزاوية -90° تكافئ الزاوية ____.',a:'270°',e:'-90°+360°=270°.'},
+      {t:'m',q:'الزاوية الموجهة: ضلع الابتداء هو:',o:['الضلع المتحرك','الضلع الثابت','ضلع الرأس','ضلع النهاية'],a:1,e:'ضلع الابتداء هو الضلع الثابت في الوضع القياسي.'},
+      {t:'b',q:'الزاوية التي ضلع انتهائها يقع داخل ربع (لا على محور) تسمى زاوية ربعية.',a:false,e:'خطأ، الربعية تلك التي ضلع انتهائها على المحور.'},
+      {t:'m',q:'الزاوية 3600° تكافئ الزاوية:',o:['0°','90°','180°','360°'],a:0,e:'3600°=10×360° تكافئ 0°.'},
+      {t:'f',q:'الزاوية 480° تكافئ الزاوية ____.',a:'120°',e:'480°-360°=120°.'},
+      {t:'m',q:'أي من التالي تعريف الزاوية الموجهة؟',o:['زاوية لها اتجاه دوران محدد','زاوية قياسها 180°','زاوية في دائرة','زاوية بين خطين متوازيين'],a:0,e:'الزاوية الموجهة تتحدد باتجاه دوران ضلع الابتداء نحو ضلع الانتهاء.'},
+      {t:'f',q:'الربع الذي تقع فيه الزاوية 195° هو الربع ____.',a:'الثالث',e:'195° بين 180° و270°.'}
+    ]},
 
-  // ─── درس 1: الزاوية في الوضع القياسي ───
-  {title:'الزاوية في الوضع القياسي',num:'الدرس الأول',qs:[
-   {t:'m',q:'الزاوية الموجهة تكون موجبة عندما يكون اتجاه دوران ضلع الابتداء:',o:['مع عقارب الساعة','عكس عقارب الساعة','للأعلى فقط','لا فرق في الاتجاه'],a:1,e:'الزاوية الموجهة موجبة عند الدوران عكس عقارب الساعة.'},
-   {t:'m',q:'الزاوية الموجهة تكون سالبة عندما يكون اتجاه الدوران:',o:['عكس عقارب الساعة','مع عقارب الساعة','يميناً','شمالاً'],a:1,e:'الزاوية الموجهة سالبة عند الدوران مع عقارب الساعة.'},
-   {t:'m',q:'الزاوية في الوضع القياسي هي الزاوية التي رأسها عند نقطة الأصل وضلع ابتدائها على:',o:['محور الصادات الموجب','محور السينات السالب','محور السينات الموجب','محور الصادات السالب'],a:2,e:'ضلع الابتداء في الوضع القياسي على محور السينات الموجب.'},
-   {t:'m',q:'محورا الإحداثيات يقسمان المستوى إلى:',o:['ربعين','ثلاثة أرباع','أربعة أرباع','ستة أرباع'],a:2,e:'يقسمان المستوى إلى 4 أرباع.'},
-   {t:'m',q:'الزاوية التي قياسها 120° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'120° بين 90° و180° → الربع الثاني.'},
-   {t:'m',q:'الزاوية التي قياسها 225° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'225° بين 180° و270° → الربع الثالث.'},
-   {t:'m',q:'الزاوية التي قياسها −300° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'−300° + 360° = 60° → الربع الأول.'},
-   {t:'m',q:'الزاوية التي قياسها 320° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'320° بين 270° و360° → الربع الرابع.'},
-   {t:'m',q:'الزاوية التي قياسها 450° تقع ضلع انتهائها في/على:',o:['الربع الأول','محور الصادات الموجب','الربع الثاني','الربع الرابع'],a:1,e:'450° − 360° = 90° → ضلع الانتهاء على محور الصادات الموجب.'},
-   {t:'m',q:'الزاوية الربعية هي الزاوية في الوضع القياسي التي ينطبق ضلع انتهائها على:',o:['داخل ربع','أحد المحاور','نقطة الأصل','الزاوية نفسها'],a:1,e:'الزاوية الربعية ينطبق ضلع انتهائها على أحد المحورين.'},
-   {t:'m',q:'أي من هذه الزوايا زاوية ربعية؟',o:['45°','80°','90°','150°'],a:2,e:'90° ربعية لأن ضلع انتهائها ينطبق على محور الصادات الموجب.'},
-   {t:'m',q:'الزاوية التي قياسها 180° ضلع انتهائها ينطبق على:',o:['محور الصادات الموجب','محور السينات الموجب','محور السينات السالب','محور الصادات السالب'],a:2,e:'180° → ضلع انتهائها على محور السينات السالب.'},
-   {t:'m',q:'الزاوية التي قياسها 270° ضلع انتهائها ينطبق على:',o:['محور الصادات الموجب','محور السينات السالب','محور الصادات السالب','محور السينات الموجب'],a:2,e:'270° → ضلع انتهائها على محور الصادات السالب.'},
-   {t:'m',q:'إذا كانت 90° < هـ < 180°، فإن ضلع انتهاء الزاوية هـ يقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'بين 90° و180° → الربع الثاني.'},
-   {t:'m',q:'إذا كانت 180° < هـ < 270°، فإن ضلع انتهاء الزاوية هـ يقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'بين 180° و270° → الربع الثالث.'},
-   {t:'m',q:'إذا كانت 270° < هـ < 360°، فإن ضلع انتهاء الزاوية هـ يقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'بين 270° و360° → الربع الرابع.'},
-   {t:'m',q:'الزاوية التي قياسها −60° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'−60° + 360° = 300° → الربع الرابع.'},
-   {t:'m',q:'الزاوية التي قياسها −130° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'−130° + 360° = 230° → الربع الثالث.'},
-   {t:'m',q:'الزاوية التي قياسها 400° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'400° − 360° = 40° → الربع الأول.'},
-   {t:'m',q:'الزاوية التي قياسها 750° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:0,e:'750° − 2×360° = 30° → الربع الأول.'},
-   {t:'m',q:'الزاوية التي قياسها −200° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'−200° + 360° = 160° → الربع الثاني.'},
-   {t:'m',q:'الزاوية التي قياسها 1000° تقع في الربع:',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'1000° − 2×360° = 280° → الربع الرابع.'},
-   {t:'m',q:'في الربع الثالث تكون إشارة الإحداثيين س و ص:',o:['س موجب، ص موجب','س سالب، ص موجب','س سالب، ص سالب','س موجب، ص سالب'],a:2,e:'في الربع الثالث كلاهما سالبان.'},
-   {t:'m',q:'في الربع الرابع تكون إشارة الإحداثيين س و ص:',o:['س موجب، ص موجب','س سالب، ص موجب','س سالب، ص سالب','س موجب، ص سالب'],a:3,e:'في الربع الرابع س موجب وص سالب.'},
-   {t:'m',q:'الزاوية 720° تكافئ الزاوية:',o:['0°','90°','180°','360°'],a:0,e:'720° = 2 × 360° تكافئ 0°.'},
-   {t:'m',q:'الزاوية التي قياسها 390° تكافئ:',o:['30°','60°','90°','120°'],a:0,e:'390° − 360° = 30°.'},
-   {t:'m',q:'أي زاوية من التالية تقع في الربع الثاني؟',o:['30°','100°','250°','310°'],a:1,e:'100° بين 90° و180° → الربع الثاني.'},
-   {t:'m',q:'أي زاوية من التالية تقع في الربع الثالث؟',o:['50°','100°','240°','310°'],a:2,e:'240° بين 180° و270° → الربع الثالث.'},
-   {t:'m',q:'أي زاوية من التالية تقع في الربع الرابع؟',o:['30°','120°','240°','300°'],a:3,e:'300° بين 270° و360° → الربع الرابع.'},
-   {t:'m',q:'رأس الزاوية في الوضع القياسي يقع عند النقطة:',o:['(1, 0)','(0, 1)','(0, 0)','(−1, 0)'],a:2,e:'رأس الزاوية في نقطة الأصل (0, 0).'},
-   {t:'b',q:'الزاوية الموجهة يمكن أن يكون قياسها أكبر من 360°.',a:true,e:'نعم، يمكن أن تدور أكثر من دورة كاملة.'},
-   {t:'b',q:'الزاوية 360° تكافئ الزاوية 0°.',a:true,e:'نعم، كلتاهما تنتهي عند نفس الضلع.'},
-   {t:'b',q:'الزاوية 45° في الوضع القياسي زاوية ربعية.',a:false,e:'خطأ، ضلع انتهائها داخل الربع الأول وليس على محور.'},
-   {t:'b',q:'الزاوية 90° زاوية ربعية.',a:true,e:'نعم، ضلع انتهائها على محور الصادات الموجب.'},
-   {t:'b',q:'الزاوية 180° زاوية ربعية.',a:true,e:'نعم، ضلع انتهائها على محور السينات السالب.'},
-   {t:'b',q:'الزاويتان −45° و315° لهما نفس ضلع الانتهاء.',a:true,e:'نعم، −45° + 360° = 315°.'},
-   {t:'b',q:'يمكن أن تكون الزاوية في الوضع القياسي سالبة القياس.',a:true,e:'نعم، إذا كان الدوران مع عقارب الساعة.'},
-   {t:'b',q:'زاوية الارتفاع وزاوية الانخفاض متساويتان في القياس.',a:true,e:'نعم، هما زاويتان متساويتان القياس.'},
-   {t:'f',q:'الزاوية −60° تقع في الربع ____.',a:'الرابع',e:'−60° + 360° = 300° في الربع الرابع.'},
-   {t:'f',q:'الزاوية 570° (بعد طرح دورة كاملة) تقع في الربع ____.',a:'الثالث',e:'570° − 360° = 210° في الربع الثالث.'},
-   {t:'f',q:'ضلع الابتداء في الوضع القياسي يقع على محور ____ الموجب.',a:'السينات',e:'على محور السينات الموجب.'},
-   {t:'f',q:'الزاوية −45° تقع في الربع ____.',a:'الرابع',e:'−45° + 360° = 315° في الربع الرابع.'},
-   {t:'f',q:'الزاوية 260° تقع في الربع ____.',a:'الثالث',e:'260° بين 180° و270°.'},
-   {t:'f',q:'الزاوية 300° تقع في الربع ____.',a:'الرابع',e:'300° بين 270° و360°.'},
-   {t:'f',q:'الزاوية 150° تقع في الربع ____.',a:'الثاني',e:'150° بين 90° و180°.'},
-   {t:'f',q:'الزاوية −200° تقع في الربع ____ لأن −200° + 360° = ____.',a:'الثاني، 160°',e:'160° في الربع الثاني.'},
-   {t:'f',q:'الزاوية التي قياسها 0° تقع ضلع انتهائها على محور ____ ____.',a:'السينات الموجب',e:'على محور السينات الموجب.'},
-   {t:'f',q:'عدد أرباع المستوى الديكارتي = ____.',a:'4',e:'4 أرباع.'},
-   {t:'f',q:'الزاوية −270° تكافئ الزاوية ____ درجة.',a:'90',e:'−270° + 360° = 90°.'},
-   {t:'f',q:'اتجاه ترتيب الأرباع في المستوى الديكارتي هو ____ عقارب الساعة.',a:'عكس',e:'الأرباع ترتب عكس اتجاه عقارب الساعة.'},
-   {t:'f',q:'الزاوية 1000° بعد طرح دورتين = ____ درجة، تقع في الربع ____.',a:'280، الرابع',e:'1000° − 720° = 280° في الربع الرابع.'},
-   {t:'f',q:'الزاوية في الوضع القياسي رأسها عند النقطة (____).',a:'(0,0)',e:'نقطة الأصل.'},
-   {t:'f',q:'في الربع الأول كلا الإحداثيين س و ص يكونان ____.',a:'موجبين',e:'في الربع الأول كلاهما موجبان.'},
-   {t:'f',q:'الزاوية 415° تكافئ الزاوية ____.',a:'55°',e:'415° − 360° = 55°.'},
-   {t:'f',q:'الزاوية 195° تقع في الربع ____.',a:'الثالث',e:'195° بين 180° و270°.'},
-   {t:'f',q:'الزاوية 480° تكافئ الزاوية ____.',a:'120°',e:'480° − 360° = 120°.'},
-   {t:'f',q:'الزاوية −150° تقع في الربع ____ لأن −150° + 360° = ____.',a:'الثالث، 210°',e:'210° في الربع الثالث.'},
-   {t:'f',q:'الزاوية −90° ضلع انتهائها ينطبق على محور ____.',a:'الصادات السالب',e:'−90° ضلع انتهائها على محور الصادات السالب.'},
-   {t:'f',q:'الزاوية 289° تقع في الربع ____.',a:'الرابع',e:'289° بين 270° و360°.'},
-   {t:'f',q:'الزاوية −30° تقع في الربع ____.',a:'الرابع',e:'−30° + 360° = 330° في الربع الرابع.'},
-   {t:'f',q:'الزاوية 3600° تكافئ الزاوية ____ لأنها تساوي ____ دورة كاملة.',a:'0°، 10',e:'3600° = 10 × 360°.'},
-   {t:'f',q:'الزاوية −360° تكافئ الزاوية ____.',a:'0°',e:'−360° + 360° = 0°.'},
-   {t:'f',q:'الزاوية التي قياسها 500° تقع في الربع ____.',a:'الثاني',e:'500° − 360° = 140° في الربع الثاني.'},
-   {t:'f',q:'الزاوية 330° تقع في الربع ____.',a:'الرابع',e:'330° بين 270° و360°.'},
-   {t:'f',q:'الزاوية 175° تقع في الربع ____.',a:'الثاني',e:'175° بين 90° و180°.'},
-   {t:'f',q:'الزاوية 315° تقع في الربع ____.',a:'الرابع',e:'315° بين 270° و360°.'},
-   {t:'f',q:'الزاوية 210° تقع في الربع ____.',a:'الثالث',e:'210° بين 180° و270°.'},
-   {t:'f',q:'الزاوية 250° تقع في الربع ____.',a:'الثالث',e:'250° بين 180° و270°.'},
-   {t:'f',q:'الزاوية −120° تقع في الربع ____ لأن −120° + 360° = ____.',a:'الثالث، 240°',e:'240° في الربع الثالث.'},
-   {t:'f',q:'كم دورة كاملة تعادل الزاوية 720°؟ ____.',a:'2',e:'720° ÷ 360° = 2 دورة.'},
-   {t:'f',q:'الزاوية −90° تكافئ الزاوية ____ درجة.',a:'270',e:'−90° + 360° = 270°.'},
-   {t:'f',q:'الزاوية −330° تقع في الربع ____ لأن −330° + 360° = ____.',a:'الأول، 30°',e:'30° في الربع الأول.'},
-   {t:'b',q:'الزاوية التي ينطبق ضلع انتهائها على محور تسمى زاوية ربعية.',a:true,e:'نعم، هذا هو تعريف الزاوية الربعية.'},
-   {t:'b',q:'الزاويتان 90° و450° لهما نفس ضلع الانتهاء.',a:true,e:'نعم، 450° − 360° = 90°.'},
-   {t:'b',q:'يمكن أن يكون قياس الزاوية الموجهة أصغر من −360°.',a:true,e:'نعم، يمكن الدوران أكثر من دورة في الاتجاه السالب.'},
-   {t:'b',q:'رأس الزاوية في الوضع القياسي عند النقطة (1, 0).',a:false,e:'خطأ، رأسها عند نقطة الأصل (0, 0).'},
-   {t:'b',q:'الزاوية 270° زاوية ربعية.',a:true,e:'نعم، ضلع انتهائها على محور الصادات السالب.'},
-   {t:'b',q:'الزاوية −45° وزاوية 315° متكافئتان.',a:true,e:'نعم، −45° + 360° = 315°.'},
-   {t:'b',q:'في الربع الثاني الإحداثي السيني سالب.',a:true,e:'نعم، في الربع الثاني س < 0.'},
-   {t:'b',q:'الأرباع ترتب في المستوى الديكارتي مع اتجاه عقارب الساعة.',a:false,e:'خطأ، ترتب عكس اتجاه عقارب الساعة.'},
-   {t:'b',q:'الزاوية 0° وزاوية 360° متكافئتان.',a:true,e:'نعم، كلتاهما لهما نفس ضلع الانتهاء.'},
-   {t:'b',q:'كل زاوية قياسها مضاعف لـ 90° هي زاوية ربعية.',a:true,e:'نعم، 0° و90° و180° و270° و360°... كلها ربعية.'},
-   {t:'f',q:'الزاوية −250° تقع في الربع ____ لأن −250° + 360° = ____.',a:'الثاني، 110°',e:'110° في الربع الثاني.'},
-   {t:'f',q:'الزاوية 135° تقع في الربع ____.',a:'الثاني',e:'135° بين 90° و180°.'},
-   {t:'f',q:'الزاوية التي تكافئ π/4 في الدورة الثانية = ____ راديان.',a:'9π/4',e:'π/4 + 2π = 9π/4.'},
-   {t:'f',q:'الزاوية 3600° ÷ 360° = ____ دورة كاملة.',a:'10',e:'10 دورات كاملة.'},
-   {t:'f',q:'الزاوية 540° تكافئ الزاوية ____ درجة.',a:'180',e:'540° − 360° = 180°.'},
-   {t:'f',q:'الزاوية −180° تكافئ الزاوية ____ درجة، وضلع انتهائها على محور ____.',a:'180، السينات السالب',e:'−180° + 360° = 180°.'},
-   {t:'f',q:'الزاوية 480° تقع في الربع ____ لأن 480° − 360° = ____.',a:'الثاني، 120°',e:'120° في الربع الثاني.'},
-   {t:'f',q:'الزاوية −300° تقع في الربع ____ لأن −300° + 360° = ____.',a:'الأول، 60°',e:'60° في الربع الأول.'},
-   {t:'f',q:'الزاوية 100° تقع في الربع ____.',a:'الثاني',e:'100° بين 90° و180°.'},
-   {t:'b',q:'الزاوية 0 < هـ < 90° ضلع انتهائها في الربع الأول.',a:true,e:'نعم.'},
-   {t:'b',q:'الزاوية 180° < هـ < 270° ضلع انتهائها في الربع الرابع.',a:false,e:'خطأ، ضلع انتهائها في الربع الثالث.'},
-   {t:'b',q:'الزاوية التي قياسها 50° هي زاوية حادة.',a:true,e:'نعم، الزاوية الحادة بين 0° و90°.'},
-   {t:'b',q:'الزاوية التي قياسها −720° تكافئ الزاوية 0°.',a:true,e:'نعم، −720° = −2 × 360° تكافئ 0°.'}
+    // LESSON 2
+    { title:'قياس الزوايا (الستيني والدائري)', num:'الدرس الثاني', qs:[
+      {t:'m',q:'π راديان يساوي:',o:['90°','180°','270°','360°'],a:1,e:'π راديان = 180°.'},
+      {t:'m',q:'2π راديان يساوي:',o:['90°','180°','360°','540°'],a:2,e:'2π راديان = 360°.'},
+      {t:'m',q:'90° بالقياس الدائري يساوي:',o:['π/6','π/4','π/3','π/2'],a:3,e:'90°×π/180=π/2 راديان.'},
+      {t:'m',q:'60° بالقياس الدائري يساوي:',o:['π/6','π/4','π/3','π/2'],a:2,e:'60°=π/3 راديان.'},
+      {t:'m',q:'45° بالقياس الدائري يساوي:',o:['π/6','π/4','π/3','π/2'],a:1,e:'45°=π/4 راديان.'},
+      {t:'m',q:'30° بالقياس الدائري يساوي:',o:['π/6','π/4','π/3','π/2'],a:0,e:'30°=π/6 راديان.'},
+      {t:'m',q:'π/2 راديان يساوي بالدرجات:',o:['45°','60°','90°','180°'],a:2,e:'π/2×180/π=90°.'},
+      {t:'m',q:'π/6 راديان يساوي بالدرجات:',o:['15°','30°','45°','60°'],a:1,e:'π/6×180/π=30°.'},
+      {t:'m',q:'3π/2 راديان يساوي بالدرجات:',o:['180°','270°','360°','450°'],a:1,e:'3π/2×180/π=270°.'},
+      {t:'m',q:'2π/3 راديان يساوي بالدرجات:',o:['60°','90°','120°','150°'],a:2,e:'2π/3×180/π=120°.'},
+      {t:'f',q:'240° بالقياس الدائري = ____ راديان.',a:'4π/3',e:'240°×π/180=4π/3.'},
+      {t:'f',q:'π/4 راديان = ____ درجة.',a:'45',e:'π/4×180/π=45°.'},
+      {t:'f',q:'270° بالقياس الدائري = ____ راديان.',a:'3π/2',e:'270°=3π/2 راديان.'},
+      {t:'b',q:'π/3 راديان = 60°.',a:true,e:'نعم، π/3×180/π=60°.'},
+      {t:'b',q:'الزاوية 360° = π راديان.',a:false,e:'خطأ، 360°=2π راديان.'},
+      {t:'m',q:'لتحويل الدرجات إلى راديان نضرب في:',o:['180/π','π/180','π×180','1/π'],a:1,e:'الدرجات × π/180 = الراديان.'},
+      {t:'m',q:'لتحويل الراديان إلى درجات نضرب في:',o:['π/180','180/π','π×180','1/π'],a:1,e:'الراديان × 180/π = الدرجات.'},
+      {t:'m',q:'135° بالراديان يساوي:',o:['π/4','π/3','3π/4','2π/3'],a:2,e:'135°=3π/4 راديان.'},
+      {t:'m',q:'3π/4 راديان يساوي بالدرجات:',o:['120°','130°','135°','140°'],a:2,e:'3π/4×180/π=135°.'},
+      {t:'f',q:'330° بالراديان = ____ راديان.',a:'11π/6',e:'330°=11π/6 راديان.'},
+      {t:'f',q:'5π/4 راديان = ____ درجة.',a:'225',e:'5π/4×180/π=225°.'},
+      {t:'m',q:'-90° بالراديان يساوي:',o:['-π/4','-π/2','-π','-3π/2'],a:1,e:'-90°=-π/2 راديان.'},
+      {t:'m',q:'7π/6 راديان يساوي بالدرجات:',o:['180°','200°','210°','220°'],a:2,e:'7π/6×180/π=210°.'},
+      {t:'b',q:'30° = π/6 راديان.',a:true,e:'نعم.'},
+      {t:'b',q:'محيط دائرة الوحدة = 2π.',a:true,e:'نعم، المحيط=2π×1=2π.'},
+      {t:'m',q:'الزاوية النصف قطرية: الزاوية المركزية التي تقابلها قوس طوله يساوي:',o:['نصف محيط الدائرة','نصف القطر','ضعف نصف القطر','المحيط كاملاً'],a:1,e:'تقابلها قوس طوله = نصف القطر.'},
+      {t:'m',q:'دائرة الوحدة نصف قطرها:',o:['0','0.5','1','2'],a:2,e:'نصف قطر دائرة الوحدة = 1.'},
+      {t:'m',q:'معادلة دائرة الوحدة:',o:['x²+y²=2','x²+y²=1','x+y=1','x²-y²=1'],a:1,e:'x²+y²=1.'},
+      {t:'f',q:'150° بالراديان = ____ راديان.',a:'5π/6',e:'150°=5π/6 راديان.'},
+      {t:'f',q:'π/12 راديان = ____ درجة.',a:'15',e:'π/12×180/π=15°.'},
+      {t:'m',q:'1 راديان تقريباً يساوي:',o:['45°','57.3°','90°','180°'],a:1,e:'1 راديان ≈ 57.3°.'},
+      {t:'m',q:'الدرجة الواحدة = كم دقيقة؟',o:['30','60','90','100'],a:1,e:"1° = 60'."},
+      {t:'m',q:'الدقيقة الواحدة = كم ثانية؟',o:['30','60','90','100'],a:1,e:"1' = 60''."},
+      {t:'m',q:'5π/6 راديان يساوي بالدرجات:',o:['120°','135°','150°','165°'],a:2,e:'5π/6×180/π=150°.'},
+      {t:'f',q:'الدورة الكاملة 360° = ____ راديان.',a:'2π',e:'360°=2π راديان.'},
+      {t:'m',q:'7π/4 راديان يساوي بالدرجات:',o:['270°','300°','315°','330°'],a:2,e:'7π/4×180/π=315°.'},
+      {t:'f',q:'الزاوية 210° بالراديان = ____ راديان.',a:'7π/6',e:'210°=7π/6.'},
+      {t:'b',q:'الراديان وحدة قياس دولية معترف بها.',a:true,e:'نعم.'},
+      {t:'m',q:'4π/3 راديان يساوي بالدرجات:',o:['210°','220°','230°','240°'],a:3,e:'4π/3×180/π=240°.'},
+      {t:'m',q:'11π/6 راديان يساوي بالدرجات:',o:['300°','315°','330°','345°'],a:2,e:'11π/6×180/π=330°.'},
+      {t:'f',q:'225° بالراديان = ____ راديان.',a:'5π/4',e:'225°=5π/4.'},
+      {t:'m',q:'السرعة الزاوية = السرعة الخطية ÷ :',o:['الزمن','نصف القطر','المساحة','التسارع'],a:1,e:'ω=v/r.'},
+      {t:'m',q:'الزاويتان المتكافئتان لهما:',o:['نفس ضلع الابتداء فقط','نفس ضلع الانتهاء','نفس الرأس فقط','جميع ما سبق'],a:3,e:'الزاويتان المتكافئتان لهما نفس ضلع الابتداء ونفس ضلع الانتهاء ونفس الرأس.'},
+      {t:'f',q:'زاوية مكافئة سالبة لـ 120° هي ____.',a:'-240°',e:'120°-360°=-240°.'},
+      {t:'b',q:'الزاوية 50° وزاوية 410° متكافئتان.',a:true,e:'نعم، 410°-360°=50°.'},
+      {t:'m',q:'-3π/4 راديان يساوي بالدرجات:',o:['-90°','-120°','-135°','-150°'],a:2,e:'-3π/4×180/π=-135°.'},
+      {t:'f',q:'زاوية موجبة مكافئة لـ -100° هي ____.',a:'260°',e:'-100°+360°=260°.'},
+      {t:'b',q:'الزاوية 7π/4 وزاوية -π/4 متكافئتان.',a:true,e:'7π/4-2π=-π/4.'},
+      {t:'m',q:'π/9 راديان يساوي بالدرجات:',o:['15°','20°','25°','30°'],a:1,e:'π/9×180/π=20°.'},
+      {t:'f',q:'420° بالراديان = ____ راديان.',a:'7π/3',e:'420°=7π/3.'},
+      {t:'m',q:'في مسار دائري نصف قطره 2م وسرعة خطية 6م/ث، السرعة الزاوية:',o:['2 راد/ث','3 راد/ث','4 راد/ث','6 راد/ث'],a:1,e:'ω=6/2=3 راد/ث.'},
+      {t:'f',q:'الزاوية 2π/3 راديان = ____°.',a:'120',e:'2π/3×180/π=120°.'},
+      {t:'b',q:'2π/3 راديان يساوي 60°.',a:false,e:'خطأ، 2π/3=120°.'},
+      {t:'f',q:'الزاوية 3π راديان = ____°.',a:'540',e:'3π×180/π=540°.'},
+      {t:'b',q:'الزاوية -π/4 راديان = -45°.',a:true,e:'نعم.'},
+      {t:'f',q:'نصف قطر دائرة الوحدة = ____.',a:'1',e:'نصف القطر = 1.'},
+      {t:'m',q:'عدد الراديانات في الدورة الكاملة:',o:['π','1.5π','2π','3π'],a:2,e:'الدورة الكاملة = 2π.'},
+      {t:'m',q:'-135° بالراديان يساوي:',o:['-3π/4','-π/4','-π/3','-2π/3'],a:0,e:'-135°=-3π/4 راديان.'},
+      {t:'f',q:'الزاوية التي تكافئ π/4 في الدورة الثانية = ____.',a:'9π/4',e:'π/4+2π=9π/4.'},
+      {t:'m',q:'315° بالراديان:',o:['5π/4','7π/4','3π/2','11π/6'],a:1,e:'315°=7π/4.'},
+      {t:'b',q:'القياس الدائري للزاوية عدد حقيقي بلا وحدة.',a:true,e:'نعم، هو نسبة طول القوس إلى نصف القطر.'},
+      {t:'m',q:"32.6° بالقياس الستيني يساوي:",o:["32° 24'","32° 36'","32° 30'","32° 6'"],a:1,e:"0.6×60=36' إذن 32.6°=32° 36'."},
+      {t:'f',q:'π/2 راديان = ____°.',a:'90',e:'π/2×180/π=90°.'},
+      {t:'m',q:'القياس الستيني يقيس الزوايا بـ:',o:['الراديان','الدرجات والدقائق والثواني','المتر','النسب'],a:1,e:'القياس الستيني بالدرجات والدقائق والثواني.'},
+      {t:'m',q:'إذا كانت السرعة الخطية 30 كم/ساعة ونصف القطر 0.005كم، السرعة الزاوية:',o:['1000','5000','6000','100'],a:2,e:'ω=30/0.005=6000 راديان/ساعة.'},
+      {t:'f',q:"25° 30' بالأعشار = ____°.",a:'25.5',e:"30'=0.5° إذن 25.5°."},
+      {t:'b',q:'الراديان وحدة SI لقياس الزوايا.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية -π/2 راديان = ____°.',a:'-90',e:'-π/2×180/π=-90°.'},
+      {t:'m',q:'2π/5 راديان يساوي بالدرجات:',o:['60°','72°','80°','90°'],a:1,e:'2π/5×180/π=72°.'},
+      {t:'m',q:'5π/3 راديان يساوي بالدرجات:',o:['270°','285°','300°','315°'],a:2,e:'5π/3×180/π=300°.'},
+      {t:'f',q:'300° بالراديان = ____ راديان.',a:'5π/3',e:'300°=5π/3 راديان.'},
+      {t:'b',q:'45° = π/4 راديان.',a:true,e:'نعم.'},
+      {t:'m',q:'π/18 راديان يساوي بالدرجات:',o:['5°','10°','15°','20°'],a:1,e:'π/18×180/π=10°.'},
+      {t:'f',q:'الزاوية 420° تكافئ الزاوية ____.',a:'60°',e:'420°-360°=60°.'},
+      {t:'m',q:'الزاوية -11π/6 يساوي بالدرجات:',o:['-270°','-300°','-330°','-315°'],a:2,e:'-11π/6×180/π=-330°.'},
+      {t:'b',q:'60° = π/3 راديان.',a:true,e:'نعم.'},
+      {t:'m',q:'الزاويتان θ و θ+360n° (n عدد صحيح) هما:',o:['متساويتان','متكافئتان','متضايفتان','متتامتان'],a:1,e:'متكافئتان.'},
+      {t:'f',q:'الزاوية -360° تكافئ ____.',a:'0°',e:'-360°+360°=0°.'},
+      {t:'m',q:'7π/3 راديان يساوي بالدرجات:',o:['360°','400°','420°','450°'],a:2,e:'7π/3×180/π=420°.'},
+      {t:'b',q:'الزاويتان θ و θ+2π متكافئتان.',a:true,e:'نعم.'}
+    ]},
+
+    // LESSON 3
+    { title:'الاقترانات المثلثية (sin, cos, tan)', num:'الدرس الثالث', qs:[
+      {t:'m',q:'sin θ في دائرة الوحدة يساوي:',o:['x','y','x/y','y/x'],a:1,e:'sin θ = y (الإحداثي الصادي).'},
+      {t:'m',q:'cos θ في دائرة الوحدة يساوي:',o:['x','y','x/y','y/x'],a:0,e:'cos θ = x (الإحداثي السيني).'},
+      {t:'m',q:'tan θ يساوي:',o:['x/y','y/x','xy','1/x'],a:1,e:'tan θ = y/x = sin θ / cos θ.'},
+      {t:'m',q:'sin 0° يساوي:',o:['0','1','-1','غير معرف'],a:0,e:'sin 0° = 0.'},
+      {t:'m',q:'cos 0° يساوي:',o:['0','1','-1','غير معرف'],a:1,e:'cos 0° = 1.'},
+      {t:'m',q:'sin 90° يساوي:',o:['0','1','-1','غير معرف'],a:1,e:'sin 90° = 1.'},
+      {t:'m',q:'cos 90° يساوي:',o:['0','1','-1','غير معرف'],a:0,e:'cos 90° = 0.'},
+      {t:'m',q:'sin 180° يساوي:',o:['0','1','-1','غير معرف'],a:0,e:'sin 180° = 0.'},
+      {t:'m',q:'cos 180° يساوي:',o:['0','1','-1','غير معرف'],a:2,e:'cos 180° = -1.'},
+      {t:'m',q:'sin 270° يساوي:',o:['0','1','-1','غير معرف'],a:2,e:'sin 270° = -1.'},
+      {t:'f',q:'sin 30° = ____.',a:'1/2',e:'sin 30° = 1/2.'},
+      {t:'f',q:'cos 60° = ____.',a:'1/2',e:'cos 60° = 1/2.'},
+      {t:'f',q:'sin 45° = ____.',a:'√2/2',e:'sin 45° = √2/2.'},
+      {t:'f',q:'tan 45° = ____.',a:'1',e:'tan 45° = 1.'},
+      {t:'f',q:'tan 30° = ____.',a:'√3/3',e:'tan 30° = 1/√3 = √3/3.'},
+      {t:'f',q:'cos 30° = ____.',a:'√3/2',e:'cos 30° = √3/2.'},
+      {t:'f',q:'sin 60° = ____.',a:'√3/2',e:'sin 60° = √3/2.'},
+      {t:'f',q:'tan 60° = ____.',a:'√3',e:'tan 60° = √3.'},
+      {t:'m',q:'مدى sin θ هو:',o:['[0,1]','[-1,1]','[0,∞)','(-∞,∞)'],a:1,e:'مدى sin θ هو [-1,1].'},
+      {t:'b',q:'sin²θ + cos²θ = 1 لأي زاوية θ.',a:true,e:'نعم، المتطابقة الفيثاغورسية الأساسية.'},
+      {t:'m',q:'في الربع الأول sin θ تكون:',o:['موجبة','سالبة','صفر','غير معرف'],a:0,e:'في الربع الأول sin θ موجبة.'},
+      {t:'m',q:'في الربع الثاني cos θ تكون:',o:['موجبة','سالبة','صفر','غير معرف'],a:1,e:'في الربع الثاني cos θ سالبة.'},
+      {t:'m',q:'في الربع الثالث sin θ تكون:',o:['موجبة','سالبة','صفر','غير معرف'],a:1,e:'في الربع الثالث sin θ سالبة.'},
+      {t:'m',q:'في الربع الرابع cos θ تكون:',o:['موجبة','سالبة','صفر','غير معرف'],a:0,e:'في الربع الرابع cos θ موجبة.'},
+      {t:'m',q:'إذا كانت النقطة (√3/2, 1/2) على دائرة الوحدة، فـ sin θ = :',o:['√3/2','1/2','2','√3'],a:1,e:'sin θ = y = 1/2.'},
+      {t:'b',q:'sin(-θ) = -sin θ.',a:true,e:'sin θ دالة فردية.'},
+      {t:'b',q:'cos(-θ) = cos θ.',a:true,e:'cos θ دالة زوجية.'},
+      {t:'f',q:'cos 0° + sin 90° = ____.',a:'2',e:'1 + 1 = 2.'},
+      {t:'m',q:'إذا كانت النقطة (-3,4) على ضلع انتهاء θ، فـ sin θ = :',o:['3/5','-3/5','4/5','-4/5'],a:2,e:'r=√(9+16)=5، sin θ=4/5.'},
+      {t:'m',q:'إذا كانت النقطة (3,-4) على ضلع انتهاء θ، فـ cos θ = :',o:['3/5','-3/5','4/5','-4/5'],a:0,e:'r=5، cos θ=3/5.'},
+      {t:'f',q:'sin 135° = ____.',a:'√2/2',e:'sin 135°=sin(180°-45°)=sin 45°=√2/2.'},
+      {t:'f',q:'cos 135° = ____.',a:'-√2/2',e:'cos 135°=-cos 45°=-√2/2.'},
+      {t:'m',q:'sin 330° = :',o:['1/2','-1/2','√3/2','-√3/2'],a:1,e:'sin 330°=-sin 30°=-1/2.'},
+      {t:'m',q:'cos 330° = :',o:['1/2','-1/2','√3/2','-√3/2'],a:2,e:'cos 330°=cos 30°=√3/2.'},
+      {t:'f',q:'sin 210° = ____.',a:'-1/2',e:'210° ربع ثالث، sin 210°=-1/2.'},
+      {t:'f',q:'cos 240° = ____.',a:'-1/2',e:'cos 240°=-cos 60°=-1/2.'},
+      {t:'m',q:'sin 120° = :',o:['1/2','√3/2','-1/2','-√3/2'],a:1,e:'sin 120°=sin 60°=√3/2.'},
+      {t:'m',q:'cos 120° = :',o:['1/2','-1/2','√3/2','-√3/2'],a:1,e:'cos 120°=-1/2.'},
+      {t:'f',q:'sin 300° = ____.',a:'-√3/2',e:'sin 300°=-sin 60°=-√3/2.'},
+      {t:'f',q:'cos 300° = ____.',a:'1/2',e:'cos 300°=cos 60°=1/2.'},
+      {t:'m',q:'في أي ربع sin θ موجبة وcos θ سالبة؟',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'الربع الثاني.'},
+      {t:'m',q:'في أي ربع sin θ سالبة وcos θ موجبة؟',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'الربع الرابع.'},
+      {t:'m',q:'في أي ربع كلتا sin θ وcos θ سالبتان؟',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'الربع الثالث.'},
+      {t:'m',q:'sin²30° + cos²30° = :',o:['0','1','2','0.5'],a:1,e:'(1/2)²+(√3/2)²=1/4+3/4=1.'},
+      {t:'m',q:'أكبر قيمة لـ sin θ هي:',o:['0','1','2','∞'],a:1,e:'أكبر قيمة هي 1.'},
+      {t:'m',q:'أصغر قيمة لـ cos θ هي:',o:['-2','-1','0','1'],a:1,e:'أصغر قيمة هي -1.'},
+      {t:'m',q:'sin(180°-θ) = :',o:['sin θ','-sin θ','cos θ','-cos θ'],a:0,e:'sin(180°-θ)=sin θ.'},
+      {t:'m',q:'cos(180°-θ) = :',o:['cos θ','-cos θ','sin θ','-sin θ'],a:1,e:'cos(180°-θ)=-cos θ.'},
+      {t:'f',q:'sin 360° = ____.',a:'0',e:'sin 360°=0.'},
+      {t:'f',q:'cos 360° = ____.',a:'1',e:'cos 360°=1.'},
+      {t:'b',q:'sin 150° = sin 30°.',a:true,e:'sin(180°-30°)=sin 30°.'},
+      {t:'b',q:'cos 150° = cos 30°.',a:false,e:'خطأ، cos 150°=-cos 30°=-√3/2.'},
+      {t:'m',q:'tan θ غير معرف عند θ = :',o:['0°','45°','90°','180°'],a:2,e:'tan 90° غير معرف لأن cos 90°=0.'},
+      {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند θ=0° هي (____).',a:'(1,0)',e:'(1,0).'},
+      {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند θ=90° هي (____).',a:'(0,1)',e:'(0,1).'},
+      {t:'m',q:'إذا كانت sin θ = 0.5 وθ في الربع الأول، فـ θ = :',o:['30°','45°','60°','90°'],a:0,e:'sin 30°=0.5.'},
+      {t:'b',q:'قيمة sin θ تتراوح دائماً بين -1 و1.',a:true,e:'نعم.'},
+      {t:'m',q:'قيمة 2sin30°×cos30° = :',o:['√3/4','√3/2','1/2','1'],a:1,e:'2×(1/2)×(√3/2)=√3/2.'},
+      {t:'m',q:'إذا كانت النقطة (-√3/2,-1/2) على دائرة الوحدة فـ cos θ = :',o:['√3/2','-√3/2','1/2','-1/2'],a:1,e:'cos θ=x=-√3/2.'},
+      {t:'f',q:'sin(π/6) = ____.',a:'1/2',e:'π/6=30°، sin 30°=1/2.'},
+      {t:'f',q:'cos(π/3) = ____.',a:'1/2',e:'π/3=60°، cos 60°=1/2.'},
+      {t:'m',q:'قيمة sin²45°+cos²45° = :',o:['0','1','√2','2'],a:1,e:'(√2/2)²+(√2/2)²=1/2+1/2=1.'},
+      {t:'m',q:'في الربع الأول كل الاقترانات المثلثية:',o:['سالبة','موجبة','صفر','غير معرفة'],a:1,e:'كلها موجبة في الربع الأول.'},
+      {t:'f',q:'cos(π/4)+sin(π/4) = ____.',a:'√2',e:'√2/2+√2/2=√2.'},
+      {t:'m',q:'إذا كانت النقطة (x,y) على دائرة نصف قطرها r، فـ sin θ = :',o:['y/r','x/r','y/x','r/y'],a:0,e:'sin θ=y/r.'},
+      {t:'b',q:'sin θ دالة فردية وcos θ دالة زوجية.',a:true,e:'نعم.'},
+      {t:'f',q:'إذا كانت النقطة (0,1) على دائرة الوحدة فـ sin θ = ____.',a:'1',e:'sin θ=y=1.'},
+      {t:'m',q:'إذا كانت sin θ = 3/5 في الربع الأول، فـ cos θ = :',o:['4/5','3/4','5/4','1/5'],a:0,e:'cos θ=√(1-9/25)=4/5.'},
+      {t:'m',q:'إذا كانت cos θ = -4/5 في الربع الثاني، فـ sin θ = :',o:['3/5','-3/5','4/5','-4/5'],a:0,e:'sin θ=√(1-16/25)=3/5 (موجب في الربع الثاني).'},
+      {t:'m',q:'sin 360° + cos 270° = :',o:['0','1','-1','2'],a:2,e:'0+(-1)=-1.'},
+      {t:'b',q:'tan θ معرف لجميع قيم θ.',a:false,e:'خطأ، غير معرف عند 90°+180n°.'},
+      {t:'f',q:'إذا كانت sin θ=5/13 في الربع الأول، فـ tan θ = ____.',a:'5/12',e:'cos θ=12/13، tan θ=5/12.'},
+      {t:'m',q:'cos 270° = :',o:['0','1','-1','غير معرف'],a:0,e:'cos 270°=0.'},
+      {t:'m',q:'sin(π/2) = :',o:['0','1','-1','√2/2'],a:1,e:'sin(π/2)=sin 90°=1.'},
+      {t:'m',q:'cos(π) = :',o:['0','1','-1','√2/2'],a:2,e:'cos(π)=cos 180°=-1.'},
+      {t:'b',q:'sin(θ+360°)=sin θ.',a:true,e:'الدالة الجيبية دورية بدورة 360°.'},
+      {t:'f',q:'sin 150° = ____.',a:'1/2',e:'sin 150°=sin 30°=1/2.'},
+      {t:'m',q:'إذا كانت sin θ=1/2 وθ في الربع الثاني، فـ cos θ = :',o:['√3/2','-√3/2','1/2','-1/2'],a:1,e:'في الربع الثاني cos θ سالبة، cos θ=-√3/2.'},
+      {t:'f',q:'cos 150° = ____.',a:'-√3/2',e:'cos 150°=-cos 30°=-√3/2.'},
+      {t:'m',q:'قيمة sin 90°+cos 0°:',o:['0','1','2','غير معرف'],a:2,e:'1+1=2.'},
+      {t:'b',q:'مدى cos θ هو [-1,1].',a:true,e:'نعم.'},
+      {t:'m',q:'cos(π/6) = :',o:['1/2','√3/2','√2/2','1'],a:1,e:'cos 30°=√3/2.'},
+      {t:'f',q:'sin 270° + cos 180° = ____.',a:'-2',e:'-1+(-1)=-2.'},
+      {t:'m',q:'إذا كانت النقطة (0,-1) على دائرة الوحدة، tan θ = :',o:['0','1','-1','غير معرف'],a:3,e:'tan θ=y/x=-1/0 غير معرف.'}
+    ]},
+
+    // LESSON 4 — التمثيل البياني (ADDED BACK)
+    { title:'التمثيل البياني للاقترانات المثلثية', num:'الدرس الرابع', qs:[
+      {t:'m',q:'دورة الاقتران y = sin x هي:',o:['π','2π','π/2','4π'],a:1,e:'دورة sin x = 2π (أي 360°).'},
+      {t:'m',q:'دورة الاقتران y = cos x هي:',o:['π','2π','π/2','4π'],a:1,e:'دورة cos x = 2π (أي 360°).'},
+      {t:'m',q:'السعة (الاتساع) لـ y = sin x هي:',o:['0','1','2','π'],a:1,e:'السعة = 1 (القيمة القصوى - الدنيا / 2).'},
+      {t:'m',q:'السعة لـ y = 3 sin x هي:',o:['1','2','3','6'],a:2,e:'السعة = |3| = 3.'},
+      {t:'m',q:'القيمة العظمى لـ y = sin x هي:',o:['-1','0','1','2'],a:2,e:'القيمة العظمى = 1.'},
+      {t:'m',q:'القيمة الدنيا لـ y = sin x هي:',o:['-2','-1','0','1'],a:1,e:'القيمة الدنيا = -1.'},
+      {t:'m',q:'القيمة العظمى لـ y = 4 cos x هي:',o:['1','2','4','8'],a:2,e:'القيمة العظمى = 4.'},
+      {t:'m',q:'دورة الاقتران y = sin(2x) هي:',o:['4π','2π','π','π/2'],a:2,e:'الدورة = 2π / 2 = π.'},
+      {t:'m',q:'دورة الاقتران y = cos(x/2) هي:',o:['π','2π','4π','8π'],a:2,e:'الدورة = 2π / (1/2) = 4π.'},
+      {t:'m',q:'دورة الاقتران y = sin(πx) هي:',o:['1','2','π','2π'],a:1,e:'الدورة = 2π / π = 2.'},
+      {t:'b',q:'الاقتران y = sin x يمر بنقطة الأصل (0,0).',a:true,e:'نعم، sin 0 = 0.'},
+      {t:'b',q:'الاقتران y = cos x يمر بالنقطة (0,1).',a:true,e:'نعم، cos 0 = 1.'},
+      {t:'b',q:'y = sin x و y = cos x لهما نفس الدورة.',a:true,e:'نعم، كلاهما دورتهما 2π.'},
+      {t:'b',q:'y = sin x دالة زوجية.',a:false,e:'خطأ، sin x دالة فردية (sin(-x)=-sin x).'},
+      {t:'b',q:'y = cos x دالة زوجية.',a:true,e:'نعم، cos(-x)=cos x.'},
+      {t:'f',q:'السعة لـ y = -2 sin x هي ____.',a:'2',e:'السعة = |-2| = 2.'},
+      {t:'f',q:'دورة y = sin(3x) هي ____.',a:'2π/3',e:'الدورة = 2π/3.'},
+      {t:'m',q:'الإزاحة الرأسية في y = sin x + 3 هي:',o:['0','1','2','3'],a:3,e:'الإزاحة الرأسية = 3.'},
+      {t:'m',q:'الإزاحة الأفقية في y = sin(x - π/2) هي:',o:['π/2 يساراً','π/2 يميناً','π يساراً','π يميناً'],a:1,e:'الإزاحة = π/2 إلى اليمين.'},
+      {t:'m',q:'عدد مرات الصفر لـ y = sin x في [0, 2π] هي:',o:['1','2','3','4'],a:2,e:'sin x = 0 عند 0, π, 2π أي 3 مرات.'},
+      {t:'f',q:'القيمة القصوى لـ y = 5 sin x هي ____.',a:'5',e:'السعة = 5، القيمة القصوى = 5.'},
+      {t:'f',q:'القيمة الدنيا لـ y = -3 cos x هي ____.',a:'-3',e:'القيمة الدنيا = -|−3| = -3.'},
+      {t:'m',q:'دالة y = A sin(Bx + C) + D، A تمثل:',o:['الدورة','السعة','الإزاحة الأفقية','الإزاحة الرأسية'],a:1,e:'A = السعة (الاتساع).'},
+      {t:'m',q:'دالة y = A sin(Bx + C) + D، الدورة تساوي:',o:['2π/A','2π/B','B/2π','A/2π'],a:1,e:'الدورة = 2π/B.'},
+      {t:'m',q:'دالة y = A sin(Bx + C) + D، D تمثل:',o:['السعة','الدورة','الإزاحة الأفقية','الإزاحة الرأسية'],a:3,e:'D = الإزاحة الرأسية.'},
+      {t:'b',q:'y = sin x و y = cos(x - π/2) اقترانان متطابقان.',a:true,e:'نعم، cos(x-π/2) = sin x.'},
+      {t:'b',q:'رسم y = sin x تناظر حول المحور الصادي.',a:false,e:'خطأ، sin x دالة فردية تتناظر حول نقطة الأصل.'},
+      {t:'f',q:'عند x = π/2، قيمة sin x = ____.',a:'1',e:'sin(π/2) = 1.'},
+      {t:'f',q:'عند x = π، قيمة cos x = ____.',a:'-1',e:'cos(π) = -1.'},
+      {t:'m',q:'في الرسم البياني لـ y = sin x، أول قمة موجبة عند:',o:['x=0','x=π/4','x=π/2','x=π'],a:2,e:'أول قمة عند x = π/2 حيث sin(π/2) = 1.'},
+      {t:'m',q:'الاقتران y = |sin x| له قيم:',o:['فقط سالبة','موجبة وسالبة','موجبة فقط أو صفر','صفر فقط'],a:2,e:'القيمة المطلقة دائماً ≥ 0.'},
+      {t:'f',q:'دورة y = 2cos(4x) هي ____.',a:'π/2',e:'الدورة = 2π/4 = π/2.'},
+      {t:'m',q:'إذا كانت السعة 3 والدورة 2π، فـ A وB في y=A sin(Bx) هما:',o:['A=3, B=1','A=2, B=3','A=3, B=2','A=1, B=3'],a:0,e:'A=3 للسعة، B=1 للدورة 2π/1=2π.'},
+      {t:'b',q:'الاقتران y = tan x له دورة π.',a:true,e:'نعم، دورة tan x = π.'},
+      {t:'m',q:'خطوط التقارب الرأسية لـ y = tan x تقع عند:',o:['x = nπ','x = π/2 + nπ','x = 2nπ','x = π/4 + nπ'],a:1,e:'عند x = π/2 + nπ حيث cos x = 0.'},
+      {t:'f',q:'دورة y = sin(x/3) هي ____.',a:'6π',e:'الدورة = 2π/(1/3) = 6π.'},
+      {t:'b',q:'الاقتران y = cos x يبدأ من القيمة 1 عند x=0.',a:true,e:'نعم، cos 0 = 1.'},
+      {t:'m',q:'y = sin x + cos x، القيمة العظمى هي:',o:['1','√2','2','√3'],a:1,e:'القيمة العظمى = √2.'},
+      {t:'m',q:'عند رسم y = -sin x، الرسم يكون:',o:['نفس y=sin x','منعكساً حول المحور السيني','منعكساً حول المحور الصادي','مضغوطاً'],a:1,e:'الإشارة السالبة تعكس الرسم حول المحور السيني.'},
+      {t:'f',q:'القيمة العظمى لـ y = 3sin x + 1 هي ____.',a:'4',e:'القيمة العظمى = 3 + 1 = 4.'},
+      {t:'f',q:'القيمة الدنيا لـ y = 2cos x - 1 هي ____.',a:'-3',e:'القيمة الدنيا = -2 - 1 = -3.'},
+      {t:'m',q:'الفترة [0, 2π] لـ y = cos x تحتوي على:',o:['قمة واحدة فقط','قمتين','قمة وقاعاً','قمتين وقاعاً'],a:2,e:'قمة عند x=0 (cos=1) وقاع عند x=π (cos=-1).'},
+      {t:'b',q:'y = sin²x + cos²x = 1 لجميع قيم x.',a:true,e:'نعم، المتطابقة الفيثاغورسية.'},
+      {t:'m',q:'السعة لـ y = (1/2)sin x هي:',o:['2','1','1/2','1/4'],a:2,e:'السعة = |1/2| = 1/2.'},
+      {t:'f',q:'الاقتران y = sin(x + π/2) يساوي ____.',a:'cos x',e:'sin(x+π/2) = cos x.'},
+      {t:'m',q:'في الرسم البياني، الدورة = 2π تعني أن الرسم يتكرر كل:',o:['90°','180°','270°','360°'],a:3,e:'2π راديان = 360°.'},
+      {t:'b',q:'مجال y = sin x هو جميع الأعداد الحقيقية.',a:true,e:'نعم، x يمكن أن يكون أي عدد حقيقي.'},
+      {t:'f',q:'عند x = 3π/2، قيمة sin x = ____.',a:'-1',e:'sin(3π/2) = -1.'},
+      {t:'m',q:'الاقتران y = 2sin(x) + 2cos(x) له سعة:',o:['2','4','2√2','√2'],a:2,e:'السعة = √(2²+2²) = √8 = 2√2.'},
+      {t:'f',q:'دورة y = cos(2πx) هي ____.',a:'1',e:'الدورة = 2π/(2π) = 1.'}
+    ]},
+
+    // LESSON 5
+    { title:'المتطابقات والمعادلات المثلثية', num:'الدرس الخامس', qs:[
+      {t:'m',q:'المتطابقة المثلثية الأساسية:',o:['sin θ+cos θ=1','sin²θ+cos²θ=1','sin θ×cos θ=1','sin θ-cos θ=0'],a:1,e:'sin²θ+cos²θ=1.'},
+      {t:'m',q:'1-sin²θ = :',o:['sin²θ','cos²θ','tan²θ','1'],a:1,e:'cos²θ=1-sin²θ.'},
+      {t:'m',q:'tan θ = :',o:['sin θ×cos θ','sin θ/cos θ','cos θ/sin θ','1/sin θ'],a:1,e:'tan θ=sin θ/cos θ.'},
+      {t:'m',q:'sin(α+β) = :',o:['sin α+sin β','sin α cos β+cos α sin β','sin α cos β-cos α sin β','cos α cos β-sin α sin β'],a:1,e:'sin(α+β)=sin α cos β+cos α sin β.'},
+      {t:'m',q:'cos(α+β) = :',o:['cos α cos β+sin α sin β','cos α cos β-sin α sin β','sin α cos β+cos α sin β','sin α sin β-cos α cos β'],a:1,e:'cos(α+β)=cos α cos β-sin α sin β.'},
+      {t:'m',q:'sin 2θ = :',o:['2 sin θ','2 sin θ cos θ','sin²θ-cos²θ','2 cos θ'],a:1,e:'sin 2θ=2 sin θ cos θ.'},
+      {t:'f',q:'sin(90°-θ) = ____.',a:'cos θ',e:'sin(90°-θ)=cos θ.'},
+      {t:'f',q:'cos(90°-θ) = ____.',a:'sin θ',e:'cos(90°-θ)=sin θ.'},
+      {t:'b',q:'sin(α-β)=sin α cos β-cos α sin β.',a:true,e:'نعم.'},
+      {t:'b',q:'cos(α-β)=cos α cos β-sin α sin β.',a:false,e:'خطأ، cos(α-β)=cos α cos β+sin α sin β.'},
+      {t:'m',q:'ما قيمة θ في [0°,360°] إذا كانت sin θ=0؟',o:['0° فقط','180° فقط','0° و180°','0° و180° و360°'],a:3,e:'sin θ=0 عند 0°,180°,360°.'},
+      {t:'m',q:'ما قيمة θ في [0°,360°] إذا كانت sin θ=1؟',o:['0°','90°','180°','270°'],a:1,e:'sin 90°=1.'},
+      {t:'m',q:'ما قيمة θ في [0°,360°] إذا كانت cos θ=0؟',o:['0° و360°','90° و270°','180° و360°','0° و180°'],a:1,e:'cos θ=0 عند 90° و270°.'},
+      {t:'f',q:'إذا كانت sin θ=√3/2، فـ θ في [0°,360°] = ____ أو ____.',a:'60° أو 120°',e:'في الربعين الأول والثاني.'},
+      {t:'f',q:'إذا كانت cos θ=-1/2، فـ θ في [0°,360°] = ____ أو ____.',a:'120° أو 240°',e:'في الربعين الثاني والثالث.'},
+      {t:'m',q:'المعادلة sin θ=0.5 في [0°,360°] لها:',o:['حل واحد','حلان','ثلاثة','لا حل'],a:1,e:'30° و150°.'},
+      {t:'b',q:'المتطابقة sin²θ+cos²θ=1 تصح لجميع قيم θ.',a:true,e:'نعم.'},
+      {t:'b',q:'المعادلة sin θ=2 لها حل.',a:false,e:'خطأ، مدى sin θ هو [-1,1].'},
+      {t:'m',q:'إذا كانت sin θ=3/5 في الربع الأول، فـ cos θ = :',o:['4/5','3/4','5/4','1/5'],a:0,e:'cos θ=4/5.'},
+      {t:'f',q:'قيمة 2sin45°×cos45° = ____.',a:'1',e:'2×(√2/2)×(√2/2)=1=sin 90°.'},
+      {t:'m',q:'حلول 2sin θ-1=0 في [0°,360°]:',o:['30° فقط','30° و150°','60° و120°','150° فقط'],a:1,e:'sin θ=1/2 إذن 30° و150°.'},
+      {t:'m',q:'حلول cos θ=-√3/2 في [0°,360°]:',o:['30° و150°','120° و240°','150° و210°','60° و300°'],a:2,e:'150° و210°.'},
+      {t:'f',q:'sin 2θ عند θ=30° = ____.',a:'√3/2',e:'sin 60°=√3/2.'},
+      {t:'m',q:'قيمة cos²60°-sin²60° = :',o:['1/2','-1/2','√3/2','-√3/2'],a:1,e:'(1/2)²-(√3/2)²=1/4-3/4=-1/2.'},
+      {t:'b',q:'sin(θ+360°)=sin θ.',a:true,e:'نعم، دورة 360°.'},
+      {t:'b',q:'cos(θ+180°)=cos θ.',a:false,e:'خطأ، cos(θ+180°)=-cos θ.'},
+      {t:'f',q:'sin(π-θ) = ____.',a:'sin θ',e:'sin(π-θ)=sin θ.'},
+      {t:'m',q:'قيمة cos60°-sin30° = :',o:['0','1','√3/2-1/2','1/2'],a:0,e:'1/2-1/2=0.'},
+      {t:'f',q:'sin θ/cos θ = ____.',a:'tan θ',e:'هذا تعريف tan θ.'},
+      {t:'m',q:'إذا كانت sin θ=√2/2، فأحد حلول θ في [0°,360°]:',o:['30°','45°','60°','90°'],a:1,e:'sin 45°=√2/2.'},
+      {t:'f',q:'إذا كانت tan θ=1، فـ θ في [0°,360°) = ____ أو ____.',a:'45° أو 225°',e:'tan θ=1 عند 45° و225°.'},
+      {t:'m',q:'قيمة sin 90°+cos 90° = :',o:['0','1','2','غير معرف'],a:1,e:'1+0=1.'},
+      {t:'m',q:'قيمة 2sin60°cos60° = :',o:['√3/2','√3','1','1/2'],a:0,e:'2×(√3/2)×(1/2)=√3/2.'},
+      {t:'b',q:'sin(2θ)=2sin θ لجميع قيم θ.',a:false,e:'خطأ، sin(2θ)=2sin θ cos θ.'},
+      {t:'m',q:'إذا كانت cos θ=-4/5 في الربع الثالث، فـ sin θ = :',o:['3/5','-3/5','4/5','-4/5'],a:1,e:'في الربع الثالث sin θ سالبة: sin θ=-3/5.'},
+      {t:'f',q:'إذا كانت sin θ=-√3/2 وθ في الربع الثالث، فـ θ = ____.',a:'240°',e:'240° في الربع الثالث.'},
+      {t:'b',q:'المعادلة cos θ=-2 لها حلول.',a:false,e:'خطأ، مدى cos θ=[-1,1].'},
+      {t:'m',q:'sin(α+β)+sin(α-β) = :',o:['2sin α','2sin β','2sin α cos β','2cos α cos β'],a:2,e:'2sin α cos β.'},
+      {t:'m',q:'الحل العام لـ cos θ=0:',o:['θ=n×90°','θ=n×180°','θ=90°+n×180°','θ=n×360°'],a:2,e:'cos θ=0 عند θ=90°+n×180°.'},
+      {t:'f',q:'إذا كانت sin θ=a، فـ sin(π-θ) = ____.',a:'a',e:'sin(π-θ)=sin θ=a.'},
+      {t:'m',q:'قيمة sin15° باستخدام 15°=45°-30°:',o:['(√6-√2)/4','(√6+√2)/4','(√3-1)/4','(√3+1)/4'],a:0,e:'sin(45°-30°)=(√6-√2)/4.'},
+      {t:'m',q:'قيمة sin75° باستخدام 75°=45°+30°:',o:['(√6+√2)/4','(√6-√2)/4','(√3+1)/4','(√3-1)/4'],a:0,e:'sin(45°+30°)=(√6+√2)/4.'},
+      {t:'b',q:'sin²θ=(1-cos2θ)/2.',a:true,e:'من متطابقة الزاوية المضاعفة.'},
+      {t:'f',q:'قيمة sin²30°+cos²60° = ____.',a:'1/2',e:'(1/2)²+(1/2)²=1/4+1/4=1/2.'},
+      {t:'m',q:'إذا كانت sin θ=1/2 في الربع الأول، فـ sin 2θ = :',o:['√3/4','√3/2','1/2','1'],a:1,e:'cos θ=√3/2، sin2θ=2×(1/2)×(√3/2)=√3/2.'},
+      {t:'m',q:'cos 2θ عند θ=30° = :',o:['1/2','√3/2','1/4','3/4'],a:0,e:'cos 60°=1/2.'},
+      {t:'f',q:'الحل العام لـ sin θ=0 هو θ = ____.',a:'n×180° حيث n عدد صحيح',e:'عند 0°, 180°, 360°,...'},
+      {t:'m',q:'قيمة sin²45°-cos²45° = :',o:['0','1','-1','√2'],a:0,e:'(√2/2)²-(√2/2)²=0.'},
+      {t:'b',q:'كل متطابقة تصح لجميع قيم المتغير في مجالها.',a:true,e:'نعم، هذا تعريف المتطابقة.'},
+      {t:'m',q:'قيمة cos75° باستخدام cos(45°+30°):',o:['(√6+√2)/4','(√6-√2)/4','(√2-√6)/4','(1-√3)/4'],a:1,e:'cos75°=(√6-√2)/4.'},
+      {t:'f',q:'sin(α+β)+sin(α-β)=2sin α cos β، إذن sin50°cos10°+cos50°sin10° = ____.',a:'sin60°=√3/2',e:'sin(50°+10°)=sin60°=√3/2.'}
+    ]}
   ]},
 
-  // ─── درس 2: قياس الزوايا ───
-  {title:'قياس الزوايا (الستيني والدائري)',num:'الدرس الثاني',qs:[
-   {t:'m',q:'π راديان يساوي:',o:['90°','180°','270°','360°'],a:1,e:'π راديان = 180°.'},
-   {t:'m',q:'2π راديان يساوي:',o:['90°','180°','360°','540°'],a:2,e:'2π راديان = 360° (دورة كاملة).'},
-   {t:'m',q:'الزاوية 90° بالقياس الدائري تساوي:',o:['π/6 راديان','π/4 راديان','π/3 راديان','π/2 راديان'],a:3,e:'90° × (π/180°) = π/2 راديان.'},
-   {t:'m',q:'الزاوية 60° بالقياس الدائري تساوي:',o:['π/6 راديان','π/4 راديان','π/3 راديان','π/2 راديان'],a:2,e:'60° × (π/180°) = π/3 راديان.'},
-   {t:'m',q:'الزاوية 45° بالقياس الدائري تساوي:',o:['π/6 راديان','π/4 راديان','π/3 راديان','π/2 راديان'],a:1,e:'45° × (π/180°) = π/4 راديان.'},
-   {t:'m',q:'الزاوية 30° بالقياس الدائري تساوي:',o:['π/6 راديان','π/4 راديان','π/3 راديان','π/2 راديان'],a:0,e:'30° × (π/180°) = π/6 راديان.'},
-   {t:'m',q:'π/2 راديان يساوي بالدرجات:',o:['45°','60°','90°','180°'],a:2,e:'(π/2) × (180°/π) = 90°.'},
-   {t:'m',q:'π/3 راديان يساوي بالدرجات:',o:['30°','45°','60°','90°'],a:2,e:'(π/3) × (180°/π) = 60°.'},
-   {t:'m',q:'π/4 راديان يساوي بالدرجات:',o:['30°','45°','60°','90°'],a:1,e:'(π/4) × (180°/π) = 45°.'},
-   {t:'m',q:'π/6 راديان يساوي بالدرجات:',o:['15°','30°','45°','60°'],a:1,e:'(π/6) × (180°/π) = 30°.'},
-   {t:'m',q:'3π/2 راديان يساوي بالدرجات:',o:['180°','270°','360°','450°'],a:1,e:'(3π/2) × (180°/π) = 270°.'},
-   {t:'m',q:'2π/3 راديان يساوي بالدرجات:',o:['60°','90°','120°','150°'],a:2,e:'(2π/3) × (180°/π) = 120°.'},
-   {t:'m',q:'3π/4 راديان يساوي بالدرجات:',o:['120°','130°','135°','140°'],a:2,e:'(3π/4) × (180°/π) = 135°.'},
-   {t:'m',q:'5π/6 راديان يساوي بالدرجات:',o:['120°','135°','150°','165°'],a:2,e:'(5π/6) × (180°/π) = 150°.'},
-   {t:'m',q:'7π/6 راديان يساوي بالدرجات:',o:['180°','200°','210°','220°'],a:2,e:'(7π/6) × (180°/π) = 210°.'},
-   {t:'m',q:'4π/3 راديان يساوي بالدرجات:',o:['210°','220°','230°','240°'],a:3,e:'(4π/3) × (180°/π) = 240°.'},
-   {t:'m',q:'5π/3 راديان يساوي بالدرجات:',o:['270°','285°','300°','315°'],a:2,e:'(5π/3) × (180°/π) = 300°.'},
-   {t:'m',q:'7π/4 راديان يساوي بالدرجات:',o:['270°','300°','315°','330°'],a:2,e:'(7π/4) × (180°/π) = 315°.'},
-   {t:'m',q:'11π/6 راديان يساوي بالدرجات:',o:['300°','315°','330°','345°'],a:2,e:'(11π/6) × (180°/π) = 330°.'},
-   {t:'m',q:'لتحويل درجات إلى راديان نضرب في:',o:['180/π','π/180','π × 180','1/π'],a:1,e:'الدرجات × (π/180) = الراديان.'},
-   {t:'m',q:'لتحويل راديان إلى درجات نضرب في:',o:['π/180','180/π','π × 180','1/π'],a:1,e:'الراديان × (180/π) = الدرجات.'},
-   {t:'m',q:'1 راديان يساوي تقريباً:',o:['45°','57.3°','90°','180°'],a:1,e:'1 راديان ≈ 57.3°.'},
-   {t:'m',q:'دائرة الوحدة هي الدائرة التي نصف قطرها يساوي:',o:['0','0.5','1','2'],a:2,e:'نصف قطر دائرة الوحدة = 1.'},
-   {t:'m',q:'معادلة دائرة الوحدة هي:',o:['س² + ص² = 2','س² + ص² = 1','س + ص = 1','س² − ص² = 1'],a:1,e:'معادلة دائرة الوحدة: س² + ص² = 1.'},
-   {t:'m',q:'الزاوية النصف قطرية هي الزاوية المركزية التي تقابلها قوس طوله يساوي:',o:['نصف محيط الدائرة','نصف القطر','ضعف نصف القطر','المحيط كاملاً'],a:1,e:'الزاوية النصف قطرية تقابلها قوس طوله = نصف القطر.'},
-   {t:'m',q:'السرعة الزاوية = السرعة الخطية ÷:',o:['الزمن','نصف القطر','المساحة','التسارع'],a:1,e:'ω = v/r، حيث v السرعة الخطية وr نصف القطر.'},
-   {t:'m',q:'الزاوية 135° بالقياس الدائري تساوي:',o:['π/4','π/3','3π/4','2π/3'],a:2,e:'135° × (π/180) = 3π/4.'},
-   {t:'m',q:'الزاوية 240° بالقياس الدائري تساوي:',o:['π/3','2π/3','4π/3','5π/3'],a:2,e:'240° × (π/180) = 4π/3.'},
-   {t:'m',q:'الزاوية 150° بالقياس الدائري تساوي:',o:['π/3','π/2','2π/3','5π/6'],a:3,e:'150° × (π/180) = 5π/6.'},
-   {t:'m',q:'الزاوية 210° بالقياس الدائري تساوي:',o:['5π/6','7π/6','5π/4','4π/3'],a:1,e:'210° × (π/180) = 7π/6.'},
-   {t:'m',q:'الزاوية 270° بالقياس الدائري تساوي:',o:['π','3π/2','2π','5π/2'],a:1,e:'270° × (π/180) = 3π/2.'},
-   {t:'m',q:'الزاوية 315° بالقياس الدائري تساوي:',o:['5π/4','3π/2','7π/4','11π/6'],a:2,e:'315° × (π/180) = 7π/4.'},
-   {t:'m',q:'الزاوية 330° بالقياس الدائري تساوي:',o:['5π/3','7π/4','11π/6','2π'],a:2,e:'330° × (π/180) = 11π/6.'},
-   {t:'m',q:'الدرجة الواحدة تقسم إلى:',o:['30 دقيقة','60 دقيقة','90 دقيقة','100 دقيقة'],a:1,e:'1° = 60 دقيقة.'},
-   {t:'m',q:'الدقيقة الواحدة تقسم إلى:',o:['30 ثانية','60 ثانية','90 ثانية','100 ثانية'],a:1,e:"1' = 60''."},
-   {t:'m',q:'الزاويتان المتكافئتان لهما:',o:['نفس ضلع الابتداء فقط','نفس ضلع الانتهاء','نفس الرأس والضلعين','نفس القياس بالدرجات فقط'],a:2,e:'الزاويتان المتكافئتان لهما نفس الرأس ونفس ضلعَي الابتداء والانتهاء.'},
-   {t:'b',q:'π/3 راديان = 60°.',a:true,e:'نعم، (π/3) × (180/π) = 60°.'},
-   {t:'b',q:'الزاوية 360° = π راديان.',a:false,e:'خطأ، 360° = 2π راديان.'},
-   {t:'b',q:'محيط دائرة الوحدة يساوي 2π.',a:true,e:'نعم، المحيط = 2π × 1 = 2π.'},
-   {t:'b',q:'الزاوية 50° وزاوية 410° متكافئتان.',a:true,e:'نعم، 410° − 360° = 50°.'},
-   {t:'b',q:'الزاوية 7π/4 وزاوية −π/4 متكافئتان.',a:true,e:'نعم، 7π/4 − 2π = −π/4.'},
-   {t:'b',q:'القياس الدائري للزاوية عدد حقيقي بلا وحدة.',a:true,e:'نعم، هو نسبة طول القوس إلى نصف القطر.'},
-   {t:'b',q:'30° = π/6 راديان.',a:true,e:'نعم.'},
-   {t:'b',q:'45° = π/3 راديان.',a:false,e:'خطأ، 45° = π/4 راديان.'},
-   {t:'b',q:'الراديان وحدة قياس الزوايا في النظام الدولي (SI).',a:true,e:'نعم.'},
-   {t:'b',q:'2π/3 راديان = 60°.',a:false,e:'خطأ، 2π/3 × (180/π) = 120°.'},
-   {t:'f',q:'240° بالقياس الدائري = ____ راديان.',a:'4π/3',e:'240° × (π/180) = 4π/3.'},
-   {t:'f',q:'π/4 راديان = ____ درجة.',a:'45',e:'(π/4) × (180/π) = 45°.'},
-   {t:'f',q:'270° بالقياس الدائري = ____ راديان.',a:'3π/2',e:'270° = 3π/2 راديان.'},
-   {t:'f',q:'5π/4 راديان = ____ درجة.',a:'225',e:'(5π/4) × (180/π) = 225°.'},
-   {t:'f',q:'الدورة الكاملة 360° = ____ راديان.',a:'2π',e:'360° = 2π راديان.'},
-   {t:'f',q:'150° بالراديان = ____ راديان.',a:'5π/6',e:'150° = 5π/6 راديان.'},
-   {t:'f',q:'π/12 راديان = ____ درجة.',a:'15',e:'(π/12) × (180/π) = 15°.'},
-   {t:'f',q:'225° بالراديان = ____ راديان.',a:'5π/4',e:'225° = 5π/4 راديان.'},
-   {t:'f',q:'نصف قطر دائرة الوحدة = ____.',a:'1',e:'نصف القطر = 1.'},
-   {t:'f',q:'330° بالراديان = ____ راديان.',a:'11π/6',e:'330° = 11π/6.'},
-   {t:'f',q:'الزاوية 420° بالراديان = ____ راديان.',a:'7π/3',e:'420° = 7π/3.'},
-   {t:'f',q:'ثلاث زوايا مكافئة لـ 60°: ____ و ____ و ____.',a:'420° و 780° و −300°',e:'60°+360°=420°، 60°+720°=780°، 60°−360°=−300°.'},
-   {t:'f',q:'الزاوية −135° بالراديان = ____ راديان.',a:'−3π/4',e:'−135° = −3π/4.'},
-   {t:'f',q:'زاوية موجبة مكافئة لـ −100° هي ____.',a:'260°',e:'−100° + 360° = 260°.'},
-   {t:'f',q:'الزاوية −270° تكافئ ____ راديان.',a:'π/2',e:'−270° + 360° = 90° = π/2.'},
-   {t:'f',q:'في دائرة نصف قطرها 0.005 كم وسرعة خطية 30 كم/ساعة، السرعة الزاوية = ____ راديان/ساعة.',a:'6000',e:'ω = v/r = 30/0.005 = 6000.'},
-   {t:'f',q:'الزاوية 32.6° بالقياس الستيني = 32° ____.',a:"36'",e:"0.6 × 60 = 36'."},
-   {t:'f',q:'الزاوية 11π/6 راديان = ____ درجة.',a:'330',e:'(11π/6) × (180/π) = 330°.'},
-   {t:'f',q:'الزاوية 7π/4 راديان = ____ درجة.',a:'315',e:'(7π/4) × (180/π) = 315°.'},
-   {t:'f',q:'الزاوية 7π/3 راديان = ____ درجة.',a:'420',e:'(7π/3) × (180/π) = 420°.'},
-   {t:'f',q:'الزاوية π/9 راديان = ____ درجة.',a:'20',e:'(π/9) × (180/π) = 20°.'},
-   {t:'f',q:'الزاوية 2π/5 راديان = ____ درجة.',a:'72',e:'(2π/5) × (180/π) = 72°.'},
-   {t:'f',q:'الزاوية 210° بالراديان = ____ راديان.',a:'7π/6',e:'210° = 7π/6.'},
-   {t:'f',q:'الزاوية 300° بالراديان = ____ راديان.',a:'5π/3',e:'300° = 5π/3.'},
-   {t:'f',q:'الزاوية 2π/3 راديان = ____ درجة.',a:'120',e:'(2π/3) × (180/π) = 120°.'},
-   {t:'f',q:'زاوية مكافئة سالبة لـ 120° هي ____.',a:'−240°',e:'120° − 360° = −240°.'},
-   {t:'f',q:'الزاوية −π/4 راديان = ____ درجة.',a:'−45',e:'(−π/4) × (180/π) = −45°.'},
-   {t:'f',q:'الزاوية 3π/2 راديان = ____ درجة.',a:'270',e:'(3π/2) × (180/π) = 270°.'},
-   {t:'b',q:'الزاوية −11π/6 راديان تكافئ الزاوية π/6 راديان.',a:true,e:'نعم، −11π/6 + 2π = π/6.'},
-   {t:'b',q:'15π/6 راديان = 450°.',a:true,e:'نعم، 15π/6 = 5π/2، و5π/2 × (180/π) = 450°.'},
-   {t:'b',q:'−π/2 راديان = −90°.',a:true,e:'نعم.'},
-   {t:'b',q:'الزاويتان θ و θ + 360n° (n عدد صحيح) متكافئتان.',a:true,e:'نعم، هذا التعريف العام للزوايا المتكافئة.'},
-   {t:'b',q:'π راديان = 360°.',a:false,e:'خطأ، π راديان = 180°.'}
+  // ==============================
+  // UNIT 5: الهندسة
+  // ==============================
+  { name:'الهندسة', num:'الوحدة الخامسة', lessons:[
+    // LESSON 1
+    { title:'الإنشاءات الهندسية', num:'الدرس الأول', qs:[
+      {t:'m',q:'أدوات الإنشاء الهندسي هي:',o:['المسطرة والمنقلة','البركار والمسطرة غير المدرجة','الآلة الحاسبة والمسطرة','القلم والمنقلة'],a:1,e:'البركار والمسطرة غير المدرجة.'},
+      {t:'m',q:'المستقيم العمودي الناصف يمر بـ:',o:['أي نقطة','منتصف القطعة ويعمد عليها','رأس القطعة','موازياً للقطعة'],a:1,e:'يمر بمنتصف القطعة ويعمد عليها.'},
+      {t:'m',q:'منصف الزاوية يقسمها إلى:',o:['قسمين متساويين','ثلاثة أقسام','ربعين','أي تقسيم'],a:0,e:'منصف الزاوية يقسمها إلى قسمين متساويين.'},
+      {t:'m',q:'مركز الدائرة المحيطة بالمثلث هو تقاطع:',o:['منصفات الزوايا','الأعمدة الناصفة للأضلاع','الأوسطة','الارتفاعات'],a:1,e:'تقاطع الأعمدة الناصفة للأضلاع.'},
+      {t:'m',q:'مركز الدائرة المنتجبة بالمثلث (المحاطة داخلاً) هو تقاطع:',o:['الأعمدة الناصفة','منصفات الزوايا','الأوسطة','الارتفاعات'],a:1,e:'تقاطع منصفات الزوايا.'},
+      {t:'m',q:'الوسيط في المثلث يصل بين:',o:['رأسين','رأس ومنتصف الضلع المقابل','منتصفي ضلعين','رأس ومركز الدائرة'],a:1,e:'الوسيط يصل الرأس بمنتصف الضلع المقابل.'},
+      {t:'m',q:'نقطة تقاطع الأوسطة تقسم كل وسيط من الرأس بنسبة:',o:['1:1','1:2','2:1','1:3'],a:2,e:'تقسمه 2:1 من الرأس.'},
+      {t:'m',q:'الزاوية الداخلية للمثلث المتساوي الأضلاع = :',o:['45°','60°','90°','120°'],a:1,e:'(3-2)×180°/3=60°.'},
+      {t:'m',q:'مجموع زوايا أي مثلث = :',o:['90°','180°','270°','360°'],a:1,e:'180°.'},
+      {t:'m',q:'مجموع زوايا المضلع الرباعي = :',o:['180°','270°','360°','540°'],a:2,e:'360°.'},
+      {t:'m',q:'الزاوية الداخلية للمسدس المنتظم = :',o:['90°','108°','120°','135°'],a:2,e:'(6-2)×180°/6=120°.'},
+      {t:'m',q:'الزاوية الداخلية للمخمس المنتظم = :',o:['90°','100°','108°','120°'],a:2,e:'(5-2)×180°/5=108°.'},
+      {t:'m',q:'مجموع زوايا المثمن = :',o:['720°','900°','1080°','1440°'],a:2,e:'(8-2)×180°=1080°.'},
+      {t:'m',q:'الزاوية الداخلية للمثمن المنتظم = :',o:['120°','125°','135°','140°'],a:2,e:'(8-2)×180°/8=135°.'},
+      {t:'m',q:'مجموع زوايا المخمس = :',o:['360°','450°','540°','720°'],a:2,e:'(5-2)×180°=540°.'},
+      {t:'m',q:'ارتفاع المثلث المتساوي الأضلاع بضلع a = :',o:['a','a√3/2','a/2','a√2'],a:1,e:'الارتفاع = a√3/2.'},
+      {t:'b',q:'يمكن إنشاء زاوية 60° بالبركار والمسطرة.',a:true,e:'نعم.'},
+      {t:'b',q:'يمكن إنشاء زاوية 90° بتنصيف زاوية 180°.',a:true,e:'نعم، نصف 180°=90°.'},
+      {t:'b',q:'يمكن إنشاء زاوية 20° بالبركار والمسطرة وحدهما.',a:false,e:'خطأ، لا يمكن إنشاء 20° بالبركار والمسطرة.'},
+      {t:'b',q:'الإنشاء الهندسي يعتمد على التخمين.',a:false,e:'خطأ، يعتمد على البركار والمسطرة الدقيقة.'},
+      {t:'f',q:'المستقيم الذي يمر بمنتصف الضلع ويعمد عليه يسمى ____.',a:'العمود الناصف',e:'العمود الناصف.'},
+      {t:'f',q:'منصف زاوية المثلث يقسمها إلى زاويتين ____.',a:'متساويتين',e:'متساويتين.'},
+      {t:'f',q:'الزاوية 45° = نصف الزاوية ____.',a:'90°',e:'45°=90°/2.'},
+      {t:'f',q:'الزاوية 30° = نصف الزاوية ____.',a:'60°',e:'30°=60°/2.'},
+      {t:'m',q:'الزاوية الخارجية للمثلث تساوي:',o:['مجموع الزاويتين الداخليتين غير المجاورتين لها','الزاوية الداخلية المجاورة','180° زائد الزاوية','ضعف الزاوية الداخلية المقابلة'],a:0,e:'الزاوية الخارجية = مجموع الزاويتين الداخليتين غير المجاورتين.'},
+      {t:'m',q:'مثلث بأضلاع 3,4,5: الزاوية المقابلة للضلع 5:',o:['30°','45°','60°','90°'],a:3,e:'3²+4²=5² إذن زاوية قائمة.'},
+      {t:'b',q:'كل نقطة على العمود الناصف لقطعة تبعد بالتساوي عن طرفي القطعة.',a:true,e:'نعم.'},
+      {t:'b',q:'الأعمدة الناصفة لأضلاع المثلث تلتقي في نقطة واحدة.',a:true,e:'نعم.'},
+      {t:'f',q:'مجموع زوايا المسبع = ____ درجة.',a:'900',e:'(7-2)×180°=900°.'},
+      {t:'f',q:'الزاوية الداخلية للمربع = ____ درجة.',a:'90',e:'(4-2)×180°/4=90°.'},
+      {t:'m',q:'نقطة تقاطع ارتفاعات المثلث تسمى:',o:['الثقل','المركز الخارجي','المركز الداخلي','المتعامد'],a:3,e:'تسمى المتعامد.'},
+      {t:'m',q:'الخط الواصل بين منتصفي ضلعين في مثلث:',o:['يساوي الضلع الثالث','يساوي نصف الضلع الثالث ويوازيه','يعمد على الضلع الثالث','يمر بمركز الثقل'],a:1,e:'قضية المنتصفات: يساوي نصف الضلع الثالث ويوازيه.'},
+      {t:'m',q:'لإنشاء مثلث متساوي الأضلاع بضلع 4سم نضع البركار بفتح:',o:['2سم','3سم','4سم','8سم'],a:2,e:'نضع فتح البركار = طول الضلع = 4سم.'},
+      {t:'b',q:'في المثلث القائم الوتر هو أطول ضلع.',a:true,e:'نعم.'},
+      {t:'b',q:'يمكن تشكيل مثلث بأضلاع 2،3،6.',a:false,e:'خطأ، 2+3=5<6 لا يتشكل مثلث.'},
+      {t:'f',q:'نقطة تقاطع منصفات الزوايا تسمى ____.',a:'المركز الداخلي',e:'المركز الداخلي.'},
+      {t:'f',q:'نقطة تقاطع الأوسطة تسمى ____.',a:'مركز الثقل',e:'مركز الثقل.'},
+      {t:'m',q:'الزاوية 30° تُنشأ بـ:',o:['تنصيف 45°','تنصيف 60°','رسمها مباشرة بالبركار','إنشاء مثلث قائم'],a:1,e:'30° = نصف 60°.'},
+      {t:'m',q:'المستطيل له كم زاوية قائمة؟',o:['1','2','3','4'],a:3,e:'4 زوايا قائمة.'},
+      {t:'f',q:'مجموع زوايا العشاري = ____ درجة.',a:'1440',e:'(10-2)×180°=1440°.'},
+      {t:'f',q:'الزاوية الخارجية للمثلث المتساوي الأضلاع = ____ درجة.',a:'120',e:'180°-60°=120°.'},
+      {t:'m',q:'أضلاع مثلث يمكن تشكيله:',o:['2,3,6','1,1,3','3,4,5','1,2,10'],a:2,e:'3+4>5, 3+5>4, 4+5>3 إذن يمكن تشكيله.'},
+      {t:'b',q:'يمكن إنشاء مسدس منتظم بالبركار والمسطرة.',a:true,e:'نعم.'},
+      {t:'m',q:'محيط المستطيل = :',o:['طول × عرض','2(طول+عرض)','طول+عرض','طول²+عرض²'],a:1,e:'المحيط = 2(الطول+العرض).'},
+      {t:'m',q:'محيط المربع = :',o:['ضلع²','4×ضلع','2×ضلع','ضلع/4'],a:1,e:'المحيط = 4×الضلع.'},
+      {t:'f',q:'الزاوية 15° = نصف الزاوية ____.',a:'30°',e:'15°=30°/2.'},
+      {t:'m',q:'الارتفاع في المثلث هو:',o:['وسيط','عمود من الرأس على الضلع المقابل','منصف الزاوية','العمود الناصف للضلع'],a:1,e:'الارتفاع عمود من الرأس على الضلع المقابل.'},
+      {t:'m',q:'مجموع زوايا المضلع ذي 12 ضلعاً = :',o:['1440°','1620°','1800°','2160°'],a:2,e:'(12-2)×180°=1800°.'},
+      {t:'b',q:'المسطرة المستخدمة في الإنشاء غير مدرجة.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية الداخلية للعشاري المنتظم = ____ درجة.',a:'144',e:'(10-2)×180°/10=144°.'},
+      {t:'m',q:'لتنصيف قطعة مستقيمة نستخدم:',o:['المسطرة فقط','البركار فقط','البركار والمسطرة','المنقلة'],a:2,e:'البركار والمسطرة.'},
+      {t:'b',q:'يمكن إنشاء زاوية 75° بالبركار والمسطرة.',a:true,e:'نعم، 75°=45°+30°.'},
+      {t:'m',q:'الزاوية الداخلية للمربع = :',o:['45°','60°','90°','120°'],a:2,e:'90°.'},
+      {t:'m',q:'مثلث يمكن تشكيله إذا كان مجموع أي ضلعين:',o:['مساوياً للثالث','أصغر من الثالث','أكبر من الثالث','لا شرط'],a:2,e:'يجب أن يكون مجموع أي ضلعين أكبر من الثالث.'},
+      {t:'b',q:'ضلع 4 وضلع 5 يمكن أن يكونا ضلعَي مثلث مع ضلع 9.',a:false,e:'خطأ، 4+5=9 وليس أكبر من 9.'},
+      {t:'f',q:'ضلع المثلث القائم المقابل للزاوية القائمة يسمى ____.',a:'الوتر',e:'يسمى الوتر.'},
+      {t:'m',q:'خاصية الوتر في المثلث القائم: أ²+ب² = :',o:['جـ','جـ²','جـ/2','2جـ'],a:1,e:'أ²+ب²=جـ² (نظرية فيثاغورس).'},
+      {t:'f',q:'مجموع زوايا المثلث = ____ درجة.',a:'180',e:'180°.'},
+      {t:'m',q:'مثلث قائم ساقاه 6 و8، وتره:',o:['10','14','48','√28'],a:0,e:'√(36+64)=√100=10.'},
+      {t:'b',q:'يمكن إنشاء زاوية 120° بالبركار والمسطرة.',a:true,e:'نعم، 120°=180°-60°.'},
+      {t:'m',q:'مساحة الدائرة = :',o:['2πr','πr²','πd','2πr²'],a:1,e:'مساحة الدائرة = πr².'},
+      {t:'f',q:'الزاوية الداخلية للمسدس المنتظم = ____ درجة.',a:'120',e:'(6-2)×180°/6=120°.'},
+      {t:'b',q:'كل مثلث متساوي الأضلاع هو متساوي الساقين.',a:true,e:'نعم.'},
+      {t:'m',q:'مجموع الزوايا الخارجية لأي مضلع محدب = :',o:['180°','270°','360°','540°'],a:2,e:'مجموع الزوايا الخارجية = 360°.'},
+      {t:'f',q:'عدد أضلاع المثمن = ____.',a:'8',e:'المثمن له 8 أضلاع.'}
+    ]},
+
+    // LESSON 2 — المثلث (ADDED BACK)
+    { title:'المثلث وخصائصه', num:'الدرس الثاني', qs:[
+      {t:'m',q:'مجموع زوايا المثلث يساوي:',o:['90°','180°','270°','360°'],a:1,e:'مجموع زوايا المثلث = 180°.'},
+      {t:'m',q:'المثلث المتساوي الأضلاع: كل زاوية منه تساوي:',o:['30°','45°','60°','90°'],a:2,e:'180°/3=60°.'},
+      {t:'m',q:'المثلث المتساوي الساقين: الزاويتان المتساويتان هما:',o:['الزاويتان الأساسيتان','زاوية الرأس وإحدى الأساسيتين','الزاوية الثلاث','الزاوية القائمة'],a:0,e:'الزاويتان القاعديتان (الأساسيتان) متساويتان.'},
+      {t:'m',q:'في المثلث القائم يكون مجموع الزاويتين الحادتين:',o:['90°','180°','45°','60°'],a:0,e:'الزاوية القائمة 90° والزاويتان الحادتان مجموعهما 90°.'},
+      {t:'m',q:'الزاوية الخارجية للمثلث تساوي:',o:['الزاوية الداخلية المجاورة','180° ناقص الزاوية الداخلية المجاورة','مجموع الزاويتين الداخليتين البعيدتين عنها','ضعف الزاوية القائمة'],a:2,e:'الزاوية الخارجية = مجموع الزاويتين الداخليتين غير المجاورتين.'},
+      {t:'m',q:'مصطلح "المثلث الحاد" يعني:',o:['له زاوية قائمة','كل زواياه حادة (أصغر من 90°)','له زاوية منفرجة','له ضلعان متساويان'],a:1,e:'المثلث الحاد كل زواياه أصغر من 90°.'},
+      {t:'m',q:'المثلث المنفرج:',o:['زاوية منه أكبر من 90°','كل زواياه أكبر من 90°','له زاوية قائمة','متساوي الأضلاع'],a:0,e:'له زاوية واحدة أكبر من 90°.'},
+      {t:'m',q:'أطول ضلع في المثلث يقابل:',o:['أصغر زاوية','أكبر زاوية','الزاوية القائمة دائماً','الزاوية الأساسية'],a:1,e:'أطول ضلع يقابل أكبر زاوية.'},
+      {t:'m',q:'في مثلث إذا كانت إحدى زواياه 70° والأخرى 50°، فالثالثة:',o:['40°','50°','60°','70°'],a:2,e:'180°-70°-50°=60°.'},
+      {t:'m',q:'في مثلث الزاوية الخارجية 110° والزاوية الداخلية المجاورة 70°، إحدى الزاويتين البعيدتين:',o:['40°','50°','60°','70°'],a:1,e:'110° = إحدى البعيدتين + الأخرى، ومجموعهما 110°.'},
+      {t:'b',q:'في المثلث المتساوي الأضلاع كل وسيط هو أيضاً ارتفاع ومنصف زاوية.',a:true,e:'نعم، في المثلث المتساوي الأضلاع الأوسطة والارتفاعات ومنصفات الزوايا تتطابق.'},
+      {t:'b',q:'يمكن أن يكون للمثلث زاويتان قائمتان.',a:false,e:'خطأ، مجموع زاويتين قائمتين=180° لا يبقى للثالثة.'},
+      {t:'f',q:'في مثلث زاوية منه 45° وأخرى 45°، فالثالثة = ____.',a:'90°',e:'180°-45°-45°=90°.'},
+      {t:'f',q:'الزاوية الخارجية لمثلث متساوي الأضلاع = ____.',a:'120°',e:'180°-60°=120°.'},
+      {t:'m',q:'نظرية فيثاغورس تنطبق على:',o:['كل مثلث','المثلث القائم فقط','المثلث المتساوي الأضلاع','المثلث المنفرج'],a:1,e:'تنطبق على المثلث القائم.'},
+      {t:'m',q:'مثلث أضلاعه 5, 12, 13: هو:',o:['حاد','قائم','منفرج','متساوي الأضلاع'],a:1,e:'5²+12²=25+144=169=13².'},
+      {t:'m',q:'مثلث أضلاعه 5, 5, 8: هو:',o:['متساوي الأضلاع','متساوي الساقين','قائم','منفرج'],a:1,e:'ضلعان متساويان (5و5) إذن متساوي الساقين.'},
+      {t:'m',q:'مساحة المثلث = :',o:['قاعدة×ارتفاع','(قاعدة×ارتفاع)/2','قاعدة+ارتفاع','2×(قاعدة+ارتفاع)'],a:1,e:'المساحة = (1/2) × قاعدة × ارتفاع.'},
+      {t:'f',q:'مثلث قاعدته 10 وارتفاعه 6، مساحته = ____.',a:'30',e:'(10×6)/2=30 سم².'},
+      {t:'m',q:'في المثلث القائم الذي زاوياه 30°-60°-90°، النسبة بين أضلاعه:',o:['1:1:√2','1:√3:2','1:2:√3','√2:√3:2'],a:1,e:'1:√3:2 (مقابل 30°,60°,90°).'},
+      {t:'b',q:'في المثلث 45°-45°-90° الساقان متساويتان.',a:true,e:'نعم.'},
+      {t:'f',q:'في مثلث 30-60-90، إذا كان الضلع المقابل لـ 30° = 5، فالوتر = ____.',a:'10',e:'الوتر = 2 × الضلع المقابل لـ 30° = 10.'},
+      {t:'m',q:'الوسيط الذي يقسم المثلث إلى مثلثين متساويي المساحة هو:',o:['الارتفاع','الوسيط (الخط الواصل للمنتصف)','منصف الزاوية','العمود الناصف'],a:1,e:'الوسيط يقسم المثلث لمثلثين متساوي المساحة.'},
+      {t:'m',q:'عدد الأوسطة في أي مثلث:',o:['1','2','3','4'],a:2,e:'كل مثلث له 3 أوسطة.'},
+      {t:'b',q:'الأوسطة الثلاثة في أي مثلث تلتقي في نقطة واحدة تسمى مركز الثقل.',a:true,e:'نعم.'},
+      {t:'f',q:'مركز ثقل المثلث يقسم كل وسيط بنسبة ____ من الرأس.',a:'2:1',e:'2:1 من الرأس إلى المنتصف.'},
+      {t:'m',q:'قاعدة مثلث متساوي الساقين 8 وكل ساق = 5، ارتفاعه:',o:['3','4','5','6'],a:0,e:'الارتفاع=√(5²-4²)=√(25-16)=3.'},
+      {t:'m',q:'مثلث قائم زاوياه 45° و45°، وساقه 7، وتره:',o:['7','7√2','14','7/√2'],a:1,e:'الوتر=7√2.'},
+      {t:'b',q:'في المثلث المنفرج الارتفاع قد يقع خارج المثلث.',a:true,e:'نعم.'},
+      {t:'m',q:'الفرق بين الوسيط والارتفاع في المثلث:',o:['لا فرق','الوسيط يصل الرأس بالمنتصف، الارتفاع عمودي على القاعدة','الارتفاع يصل الرأس بالمنتصف','الوسيط عمودي دائماً'],a:1,e:'الوسيط لمنتصف الضلع المقابل، الارتفاع عمود على القاعدة.'},
+      {t:'f',q:'في مثلث قائم، إذا كانت الزاويتان الحادتان α و β، فإن α + β = ____.',a:'90°',e:'الزاويتان الحادتان مجموعهما 90°.'},
+      {t:'m',q:'مثلث إذا كانت أضلاعه 7, 24, 25:',o:['حاد','قائم','منفرج','لا يتشكل'],a:1,e:'7²+24²=49+576=625=25².'},
+      {t:'b',q:'يمكن للمثلث أن يكون متساوي الساقين وقائم الزاوية في نفس الوقت.',a:true,e:'نعم، مثلث 45°-45°-90°.'},
+      {t:'f',q:'مثلث زاوية منه 130°، نوعه ____.',a:'منفرج',e:'130° > 90° إذن منفرج.'},
+      {t:'m',q:'في مثلث متساوي الساقين زاوية الرأس 100°، الزاويتان الأساسيتان:',o:['40° كل منهما','50° كل منهما','80° كل منهما','30° كل منهما'],a:0,e:'(180°-100°)/2=40°.'},
+      {t:'m',q:'مثلث قائم وتره 13 وأحد ساقيه 5، الساق الأخرى:',o:['8','10','12','√194'],a:2,e:'√(169-25)=√144=12.'},
+      {t:'f',q:'مساحة مثلث متساوي الأضلاع بضلع 6 = ____.',a:'9√3',e:'(√3/4)×36=9√3.'},
+      {t:'b',q:'أي ضلع في المثلث أصغر من مجموع الضلعين الآخرين.',a:true,e:'نعم، هذا شرط تشكيل المثلث.'},
+      {t:'m',q:'في مثلث أضلاعه 3 و4 والزاوية المحصورة بينهما 90°، مساحته:',o:['6','12','7','24'],a:0,e:'(1/2)×3×4=6 سم².'},
+      {t:'f',q:'مثلث زاوياه 50° و70° و____.',a:'60°',e:'180°-50°-70°=60°.'},
+      {t:'m',q:'في مثلث قائم الساقان 3 و4، مساحته = :',o:['6','7','12','24'],a:0,e:'(1/2)×3×4=6 سم².'},
+      {t:'b',q:'الزاوية الخارجية للمثلث أكبر من أي زاوية داخلية غير مجاورة لها.',a:true,e:'نعم.'},
+      {t:'f',q:'قانون فيثاغورس: أ²+ب²=____.',a:'جـ²',e:'جـ² حيث جـ هو الوتر.'},
+      {t:'m',q:'في مثلث متساوي الأضلاع بضلع a، الارتفاع = :',o:['a/2','a√3/2','a√2/2','2a/√3'],a:1,e:'الارتفاع = a√3/2.'},
+      {t:'b',q:'المثلث المتساوي الأضلاع هو أيضاً حاد الزوايا.',a:true,e:'نعم، زواياه 60° وهي حادة.'},
+      {t:'m',q:'ما نوع المثلث الذي زواياه 60°، 60°، 60°:',o:['قائم','منفرج','متساوي الأضلاع','متساوي الساقين فقط'],a:2,e:'متساوي الأضلاع.'},
+      {t:'f',q:'في مثلث 30-60-90 إذا كان الوتر=20، الضلع المقابل لـ60° = ____.',a:'10√3',e:'الضلع المقابل لـ60° = (√3/2)×الوتر = 10√3.'}
+    ]},
+
+    // LESSON 3 — المضلعات المنتظمة (ADDED BACK)
+    { title:'المضلعات المنتظمة', num:'الدرس الثالث', qs:[
+      {t:'m',q:'المضلع المنتظم هو الذي:',o:['أضلاعه متساوية فقط','زواياه متساوية فقط','أضلاعه وزواياه متساوية','محيطه محدد'],a:2,e:'المضلع المنتظم أضلاعه وزواياه كلها متساوية.'},
+      {t:'m',q:'مجموع الزوايا الداخلية لمضلع ذي n ضلعاً = :',o:['n×90°','(n-1)×180°','(n-2)×180°','n×180°'],a:2,e:'(n-2)×180°.'},
+      {t:'m',q:'الزاوية الداخلية للمضلع المنتظم ذي n ضلعاً = :',o:['(n-2)×180°','(n-2)×180°/n','180°/n','360°/n'],a:1,e:'(n-2)×180°/n.'},
+      {t:'m',q:'مجموع الزوايا الخارجية لأي مضلع محدب = :',o:['180°','270°','360°','540°'],a:2,e:'مجموع الزوايا الخارجية دائماً = 360°.'},
+      {t:'m',q:'الزاوية الخارجية للمضلع المنتظم ذي n ضلعاً = :',o:['360°/n','180°/n','(n-2)×180°/n','n×180°'],a:0,e:'الزاوية الخارجية = 360°/n.'},
+      {t:'m',q:'الزاوية الداخلية للمثلث المتساوي الأضلاع = :',o:['45°','60°','90°','120°'],a:1,e:'(3-2)×180°/3=60°.'},
+      {t:'m',q:'الزاوية الداخلية للمربع = :',o:['60°','90°','120°','135°'],a:1,e:'(4-2)×180°/4=90°.'},
+      {t:'m',q:'الزاوية الداخلية للمخمس المنتظم = :',o:['100°','108°','120°','135°'],a:1,e:'(5-2)×180°/5=108°.'},
+      {t:'m',q:'الزاوية الداخلية للمسدس المنتظم = :',o:['108°','120°','135°','150°'],a:1,e:'(6-2)×180°/6=120°.'},
+      {t:'m',q:'الزاوية الداخلية للمسبع المنتظم ≈ :',o:['120°','128.57°','135°','140°'],a:1,e:'(7-2)×180°/7≈128.57°.'},
+      {t:'m',q:'الزاوية الداخلية للمثمن المنتظم = :',o:['120°','125°','135°','140°'],a:2,e:'(8-2)×180°/8=135°.'},
+      {t:'m',q:'الزاوية الداخلية للتساعي المنتظم = :',o:['135°','140°','150°','160°'],a:1,e:'(9-2)×180°/9=140°.'},
+      {t:'m',q:'الزاوية الداخلية للعشاري المنتظم = :',o:['140°','144°','150°','160°'],a:1,e:'(10-2)×180°/10=144°.'},
+      {t:'f',q:'مجموع زوايا المثلث = ____ درجة.',a:'180',e:'(3-2)×180°=180°.'},
+      {t:'f',q:'مجموع زوايا المربع = ____ درجة.',a:'360',e:'(4-2)×180°=360°.'},
+      {t:'f',q:'مجموع زوايا المخمس = ____ درجة.',a:'540',e:'(5-2)×180°=540°.'},
+      {t:'f',q:'مجموع زوايا المسدس = ____ درجة.',a:'720',e:'(6-2)×180°=720°.'},
+      {t:'f',q:'مجموع زوايا المثمن = ____ درجة.',a:'1080',e:'(8-2)×180°=1080°.'},
+      {t:'b',q:'مجموع الزوايا الداخلية يزيد بمقدار 180° مع كل ضلع إضافي.',a:true,e:'نعم، لأن (n-2)×180°.'},
+      {t:'b',q:'المضلع المنتظم ذو 6 أضلاع يمكن رسمه داخل دائرة.',a:true,e:'نعم، كل مضلع منتظم يمكن نقشه في دائرة.'},
+      {t:'m',q:'كم قطراً يحتوي المضلع السداسي؟',o:['6','9','12','15'],a:1,e:'عدد الأقطار = n(n-3)/2 = 6×3/2=9.'},
+      {t:'m',q:'عدد الأقطار في مضلع ذي n ضلعاً = :',o:['n(n-1)/2','n(n-2)/2','n(n-3)/2','n(n+1)/2'],a:2,e:'n(n-3)/2.'},
+      {t:'m',q:'عدد أقطار المربع = :',o:['1','2','3','4'],a:1,e:'4×(4-3)/2=2.'},
+      {t:'m',q:'عدد أقطار المخمس = :',o:['3','4','5','6'],a:2,e:'5×(5-3)/2=5.'},
+      {t:'m',q:'عدد أقطار المسدس = :',o:['6','7','8','9'],a:3,e:'6×(6-3)/2=9.'},
+      {t:'f',q:'عدد أقطار المثمن = ____.',a:'20',e:'8×(8-3)/2=20.'},
+      {t:'b',q:'كل مربع هو مستطيل.',a:true,e:'نعم، المربع مستطيل بأضلاع متساوية.'},
+      {t:'b',q:'كل مستطيل هو مربع.',a:false,e:'خطأ، المستطيل لا يشترط أن تكون أضلاعه متساوية.'},
+      {t:'m',q:'محيط المضلع المنتظم ذي n ضلعاً بطول ضلع a = :',o:['n+a','n×a','n/a','a/n'],a:1,e:'المحيط = n×a.'},
+      {t:'f',q:'محيط مسدس منتظم بضلع 5 = ____.',a:'30',e:'6×5=30.'},
+      {t:'m',q:'مساحة المسدس المنتظم بضلع a = :',o:['3a²','3√3a²/2','2√3a²','a²√3'],a:1,e:'مساحة المسدس = (3√3/2)a².'},
+      {t:'f',q:'مساحة مسدس منتظم بضلع 2 = ____.',a:'6√3',e:'(3√3/2)×4=6√3.'},
+      {t:'m',q:'الشكل الذي له أكبر مساحة بنفس المحيط هو:',o:['المثلث','المربع','المسدس','الدائرة'],a:3,e:'الدائرة تعطي أكبر مساحة بنفس المحيط.'},
+      {t:'b',q:'كل مضلع منتظم له مركز تماثل.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية المركزية للمضلع المنتظم ذي n ضلعاً = ____ .',a:'360°/n',e:'360°/n.'},
+      {t:'m',q:'الزاوية المركزية للمسدس المنتظم = :',o:['30°','45°','60°','90°'],a:2,e:'360°/6=60°.'},
+      {t:'m',q:'الزاوية المركزية للمربع = :',o:['45°','60°','90°','120°'],a:2,e:'360°/4=90°.'},
+      {t:'f',q:'الزاوية المركزية للمخمس المنتظم = ____.',a:'72°',e:'360°/5=72°.'},
+      {t:'b',q:'يمكن تبليط المستوي بمسدسات منتظمة.',a:true,e:'نعم، زاوية المسدس 120° وثلاث منها=360°.'},
+      {t:'b',q:'يمكن تبليط المستوي بمخمسات منتظمة.',a:false,e:'خطأ، زاوية المخمس 108° ولا يقسم 360° قسمة تامة.'},
+      {t:'f',q:'مجموع زوايا المسبع = ____ درجة.',a:'900',e:'(7-2)×180°=900°.'},
+      {t:'m',q:'مضلع منتظم زاويته الداخلية 150°، عدد أضلاعه:',o:['10','12','15','20'],a:1,e:'150=(n-2)×180/n → 150n=180n-360 → 30n=360 → n=12.'},
+      {t:'m',q:'مضلع منتظم زاويته الخارجية 45°، عدد أضلاعه:',o:['6','7','8','9'],a:2,e:'360/45=8 أضلاع.'},
+      {t:'f',q:'مضلع منتظم زاويته الداخلية 140°، عدد أضلاعه = ____.',a:'9',e:'الخارجية=180-140=40°، 360/40=9.'},
+      {t:'m',q:'مضلع منتظم الزاوية الداخلية فيه = 160°، عدد أضلاعه:',o:['15','16','18','20'],a:2,e:'الخارجية=20°، 360/20=18.'},
+      {t:'b',q:'مجموع زوايا أي مضلع محدب يساوي (n-2)×180°.',a:true,e:'نعم.'},
+      {t:'f',q:'الزاوية الداخلية لمثلث متساوي الأضلاع = ____.',a:'60°',e:'(3-2)×180°/3=60°.'}
+    ]},
+
+    // LESSON 4 — تشابه المثلثات (ADDED BACK)
+    { title:'تشابه المثلثات', num:'الدرس الرابع', qs:[
+      {t:'m',q:'مثلثان متشابهان إذا كان:',o:['أضلاعهما متساوية','زواياهما المتناظرة متساوية وأضلاعهما المتناظرة متناسبة','مساحتاهما متساويتان','محيطاهما متساويان'],a:1,e:'التشابه: تساوي الزوايا المتناظرة وتناسب الأضلاع.'},
+      {t:'m',q:'شرط تشابه المثلثات (ز.ز.ز) يعني:',o:['ضلعان وزاوية متساوية','ثلاث زوايا متساوية بين المثلثين','ضلعان متناسبان وزاوية','ثلاثة أضلاع متناسبة'],a:1,e:'ز.ز.ز: تساوي زاويتين يكفي لأن الثالثة تتبع.'},
+      {t:'m',q:'نسبة التشابه بين مثلثين إذا كانت أضلاع الأول 3,4,5 والثاني 6,8,10:',o:['1:1','1:2','2:1','1:3'],a:1,e:'6/3=8/4=10/5=2، النسبة 1:2.'},
+      {t:'m',q:'إذا كانت نسبة التشابه 1:3، فنسبة المساحتين:',o:['1:3','1:6','1:9','1:27'],a:2,e:'نسبة المساحات = مربع نسبة التشابه = 1:9.'},
+      {t:'m',q:'إذا كانت نسبة التشابه 1:4، فنسبة المحيطين:',o:['1:2','1:4','1:8','1:16'],a:1,e:'نسبة المحيطين = نسبة التشابه = 1:4.'},
+      {t:'m',q:'في مثلثين متشابهين نسبة التشابه 2:5، ضلع في الأول = 8، الضلع المناظر في الثاني:',o:['3.2','20','16','40'],a:1,e:'8×(5/2)=20.'},
+      {t:'b',q:'كل مثلثين متساويي الأضلاع متشابهان.',a:true,e:'نعم، زوايا كلاهما 60°.'},
+      {t:'b',q:'كل مثلثين متشابهين متطابقان.',a:false,e:'خطأ، المتشابهان لهما نفس الشكل لكن ليس بالضرورة نفس الحجم.'},
+      {t:'m',q:'مثلث أضلاعه 6,8,10 يشبه مثلثاً أضلاعه:',o:['3,4,5','12,16,20','2,3,4','9,12,15'],a:0,e:'6/3=8/4=10/5=2، إذن يشبه 3,4,5 بنسبة 2:1. أيضاً 12,16,20 (4:1). خياران صحيحان، لكن الأبسط 3,4,5.'},
+      {t:'m',q:'شرط ض.ض.ض في التشابه يعني:',o:['ثلاثة أضلاع متساوية','ثلاثة أضلاع متناسبة','ضلعان متساويان وزاوية','ضلعان متناسبان'],a:1,e:'ض.ض.ض: الأضلاع الثلاثة المتناظرة متناسبة.'},
+      {t:'f',q:'نسبة التشابه بين مثلثين أضلاع أحدهما 5,7,9 والآخر 10,14,18 هي ____.',a:'1:2',e:'10/5=14/7=18/9=2، إذن 1:2.'},
+      {t:'f',q:'إذا كانت نسبة التشابه 3:1، فنسبة المساحتين = ____.',a:'9:1',e:'(3)²:(1)²=9:1.'},
+      {t:'m',q:'في مثلث قائم الزاوية يُرسم الارتفاع من الزاوية القائمة على الوتر، المثلثات الصغيرة:',o:['متطابقة مع الأصل','متشابهة مع الأصل ومع بعضها','متساوية المساحة','لا علاقة'],a:1,e:'المثلثات الثلاثة متشابهة.'},
+      {t:'m',q:'إذا كان خط موازٍ لقاعدة مثلث يقطع الضلعين الآخرين، فالمثلث الصغير:',o:['متطابق مع الأصل','متشابه مع الأصل','مساحته نصف الأصل','لا علاقة'],a:1,e:'متشابه مع المثلث الأصلي.'},
+      {t:'m',q:'في مثلثين متشابهين بنسبة 3:4، إذا كان محيط الأول 24، فمحيط الثاني:',o:['18','32','36','48'],a:1,e:'24×(4/3)=32.'},
+      {t:'m',q:'في مثلثين متشابهين بنسبة 2:3، مساحة الأول 20، مساحة الثاني:',o:['30','45','60','90'],a:1,e:'20×(9/4)=45.'},
+      {t:'b',q:'التشابه علاقة تكافؤ (انعكاسية، تناظرية، انتقالية).',a:true,e:'نعم.'},
+      {t:'f',q:'مثلثان متشابهان نسبة تشابههما 1:1 يكونان ____.',a:'متطابقين',e:'إذا كانت النسبة 1:1 فهما متطابقان.'},
+      {t:'m',q:'في مثلث أحد أضلاعه 9 ويقابل زاوية 60°، وفي المثلث المشابه الضلع المقابل لـ 60° = 3، نسبة التشابه:',o:['1:3','3:1','1:9','9:1'],a:1,e:'9:3=3:1.'},
+      {t:'m',q:'شرط ض.ز.ض في التشابه يعني:',o:['ضلعان وزاوية محصورة بينهما متناسبة','ثلاثة أضلاع متساوية','زاويتان وضلع','لا شيء'],a:0,e:'ض.ز.ض: ضلعان متناسبان والزاوية المحصورة بينهما متساوية.'},
+      {t:'b',q:'إذا تشابه مثلثان فإن الأضلاع المتناظرة بينهما متناسبة.',a:true,e:'نعم، هذا جوهر التشابه.'},
+      {t:'f',q:'في مثلثين متشابهين نسبة التشابه k، نسبة المحيطين = ____.',a:'k',e:'نسبة المحيطين تساوي نسبة التشابه k.'},
+      {t:'f',q:'في مثلثين متشابهين نسبة التشابه k، نسبة المساحتين = ____.',a:'k²',e:'نسبة المساحتين = k².'},
+      {t:'m',q:'إذا كان طول ظل شجرة 6م وطول شخص 1.8م وظله 0.9م، طول الشجرة:',o:['3م','12م','9م','15م'],a:1,e:'الشجرة/6 = 1.8/0.9 → الشجرة=12م.'},
+      {t:'b',q:'كل مثلثين متساويي زاوية واحدة متشابهان.',a:false,e:'خطأ، يجب تساوي زاويتين على الأقل.'},
+      {t:'f',q:'نسبة محيطي مثلثين متشابهين 4:7، نسبة مساحتيهما = ____.',a:'16:49',e:'4²:7²=16:49.'},
+      {t:'m',q:'في مثلث ABC إذا كان DE موازٍ لـ BC وقاطعاً AB في D وAC في E، فـ AD/DB = :',o:['AE/EC','DB/AD','BC/DE','لا يمكن تحديده'],a:0,e:'بنظرية القسمة المتناسبة AD/DB=AE/EC.'},
+      {t:'b',q:'الخط الواصل بين منتصفي ضلعين يوازي الضلع الثالث ويساوي نصفه.',a:true,e:'نعم، قضية المنتصفات.'},
+      {t:'m',q:'إذا كان خط المنتصفات في مثلث بضلع قاعدة = 12، فطول خط المنتصفات = :',o:['6','8','12','24'],a:0,e:'خط المنتصفات = نصف القاعدة = 6.'},
+      {t:'m',q:'مثلثان متشابهان إحداهما زاوياه 40°,60°,80° والآخر:',o:['50°,60°,70°','40°,60°,80°','30°,60°,90°','20°,80°,80°'],a:1,e:'يجب تطابق الزوايا الثلاث.'},
+      {t:'f',q:'إذا كانت زوايا مثلث 50° و70°، فالزاوية الثالثة = ____.',a:'60°',e:'180°-50°-70°=60°.'},
+      {t:'b',q:'المثلثان المتشابهان لا يشترط أن يكونا في نفس الوضع.',a:true,e:'نعم، يمكن أن يكون أحدهما مقلوباً أو مدوراً.'}
+    ]},
+
+    // LESSON 5
+    { title:'تكافؤ الأشكال الهندسية', num:'الدرس الخامس', qs:[
+      {t:'m',q:'شكلان هندسيان متكافئان إذا كانا:',o:['متطابقين تماماً','متساويين في المساحة','متشابهين','متساويين في المحيط'],a:1,e:'التكافؤ = التساوي في المساحة.'},
+      {t:'m',q:'مساحة المثلث = :',o:['قاعدة×ارتفاع','(قاعدة×ارتفاع)/2','قاعدة+ارتفاع','قاعدة²'],a:1,e:'(القاعدة×الارتفاع)/2.'},
+      {t:'m',q:'مثلث قاعدته 6سم وارتفاعه 4سم، مساحته:',o:['24','12','10','8'],a:1,e:'(6×4)/2=12 سم².'},
+      {t:'m',q:'مساحة متوازي الأضلاع = :',o:['قاعدة×ارتفاع','(قاعدة×ارتفاع)/2','قاعدة²','قاعدة+ارتفاع'],a:0,e:'القاعدة×الارتفاع.'},
+      {t:'m',q:'مساحة شبه المنحرف = :',o:['(مجموع القاعدتين×الارتفاع)/2','قاعدة×ارتفاع','(قاعدة+ارتفاع)/2','قاعدة²×ارتفاع'],a:0,e:'(a+b)×h/2.'},
+      {t:'f',q:'مساحة شبه منحرف قاعدتاه 6 و10 وارتفاعه 4 = ____.',a:'32',e:'(6+10)×4/2=32 سم².'},
+      {t:'m',q:'مساحة المعين = :',o:['قاعدة×ارتفاع','(قطر1×قطر2)/2','قاعدة×قاعدة','ضلع²'],a:1,e:'(d1×d2)/2.'},
+      {t:'f',q:'معين قطراه 8 و6، مساحته = ____.',a:'24',e:'(8×6)/2=24 سم².'},
+      {t:'m',q:'مساحة المستطيل = :',o:['طول+عرض','طول×عرض','(طول+عرض)/2','(طول×عرض)/2'],a:1,e:'الطول×العرض.'},
+      {t:'f',q:'مساحة مربع ضلعه 7سم = ____.',a:'49',e:'7²=49 سم².'},
+      {t:'m',q:'مثلث ومتوازي أضلاع لهما نفس القاعدة والارتفاع:',o:['مساحتاهما متساويتان','مساحة المثلث ضعف متوازي الأضلاع','مساحة متوازي الأضلاع ضعف مساحة المثلث','لا علاقة'],a:2,e:'مساحة متوازي الأضلاع = ضعف مساحة المثلث.'},
+      {t:'b',q:'مثلثان على نفس القاعدة وبين نفس المتوازيين متكافئان.',a:true,e:'نعم، لهما نفس القاعدة والارتفاع.'},
+      {t:'b',q:'التكافؤ والتطابق مصطلحان بمعنى واحد.',a:false,e:'خطأ، التطابق أشمل.'},
+      {t:'f',q:'مساحة متوازي أضلاع قاعدته 10 وارتفاعه 7 = ____.',a:'70',e:'10×7=70 سم².'},
+      {t:'m',q:'مثلث مساحته 24سم² وقاعدته 8سم، ارتفاعه = :',o:['3','4','6','8'],a:2,e:'24=(8×h)/2 إذن h=6.'},
+      {t:'m',q:'مساحة الدائرة = :',o:['2πr','πr²','πd','2πr²'],a:1,e:'πr².'},
+      {t:'f',q:'دائرة نصف قطرها 5، مساحتها = ____.',a:'25π',e:'π×25=25π.'},
+      {t:'m',q:'إذا ضاعفنا ضلع مربع، تصبح مساحته:',o:['ضعف الأصلية','ثلاثة أضعاف','أربعة أضعاف','لا تتغير'],a:2,e:'(2s)²=4s².'},
+      {t:'f',q:'مستطيل مساحته 60 وطوله 12، عرضه = ____.',a:'5',e:'60/12=5 سم.'},
+      {t:'m',q:'مثلث قاعدته 10 ومساحته 35، ارتفاعه = :',o:['3','7','14','35'],a:1,e:'35=(10×h)/2 إذن h=7.'},
+      {t:'b',q:'كل شكلين متطابقين هما متكافئان.',a:true,e:'نعم.'},
+      {t:'b',q:'كل شكلين متكافئين هما متطابقان.',a:false,e:'خطأ، يمكن أن يكونا متكافئين بدون تطابق.'},
+      {t:'f',q:'مساحة مثلث قائم ساقاه 6 و8 = ____.',a:'24',e:'(6×8)/2=24 سم².'},
+      {t:'m',q:'قطر متوازي الأضلاع يقسمه إلى:',o:['أربعة أجزاء','مثلثين متطابقين','مثلثين متكافئين','مستطيلين'],a:2,e:'مثلثين متكافئين.'},
+      {t:'f',q:'شبه منحرف قاعدتاه 4 و8 وارتفاعه 5، مساحته = ____.',a:'30',e:'(4+8)×5/2=30 سم².'},
+      {t:'m',q:'الوسيط في المثلث يقسمه إلى مثلثين:',o:['متطابقين','متكافئين','متشابهين','غير مترابطين'],a:1,e:'متكافئين (نفس المساحة).'},
+      {t:'f',q:'مساحة معين قطراه 10 و8 = ____.',a:'40',e:'(10×8)/2=40 سم².'},
+      {t:'f',q:'متوازي أضلاع مساحته 56 وقاعدته 8، ارتفاعه = ____.',a:'7',e:'56/8=7.'},
+      {t:'m',q:'إذا كان طول مستطيل ضعف عرضه ومساحته 72، عرضه = :',o:['3','6','9','12'],a:1,e:'2w×w=72 إذن w=6.'},
+      {t:'m',q:'مساحة مثلث متساوي الأضلاع بضلع a = :',o:['a²','a√3/4','a²√3/4','a√3'],a:2,e:'المساحة=(√3/4)×a².'},
+      {t:'f',q:'مساحة مثلث متساوي الأضلاع بضلع 4 = ____.',a:'4√3',e:'(√3/4)×16=4√3 سم².'},
+      {t:'m',q:'ربط منتصفات أضلاع المثلث ينتج:',o:['مثلثاً أصغر','أربعة مثلثات متكافئة','ثلاثة مستطيلات','مربعاً'],a:1,e:'4 مثلثات متكافئة.'},
+      {t:'f',q:'مثلث مساحته 50 وارتفاعه 10، قاعدته = ____.',a:'10',e:'50=(b×10)/2 إذن b=10.'},
+      {t:'m',q:'مساحة مستطيل طوله 8 وعرضه 5 = :',o:['13','26','40','80'],a:2,e:'8×5=40 سم².'},
+      {t:'m',q:'متوازي أضلاع قاعدته 5 وارتفاعه 4، مساحته = :',o:['9','20','10','40'],a:1,e:'5×4=20 سم².'},
+      {t:'b',q:'قطر متوازي الأضلاع يقسمه إلى مثلثين متكافئين.',a:true,e:'نعم.'},
+      {t:'f',q:'شبه منحرف مساحته 40 وقاعدتاه 6 و10، ارتفاعه = ____.',a:'5',e:'40=(16/2)×h=8h إذن h=5.'},
+      {t:'m',q:'مثلث مساحته 35 وقاعدته 7، ارتفاعه = :',o:['5','10','70','17.5'],a:1,e:'35=(7×h)/2 إذن h=10.'},
+      {t:'f',q:'معين مساحته 72 وأحد قطريه 12، القطر الآخر = ____.',a:'12',e:'72=(12×d2)/2 إذن d2=12.'},
+      {t:'m',q:'مثلث ومستطيل لهما نفس المساحة، يُقال إنهما:',o:['متطابقان','متشابهان','متكافئان','متقابلان'],a:2,e:'متكافئان.'},
+      {t:'f',q:'دائرة قطرها 10، مساحتها = ____.',a:'25π',e:'نصف القطر=5، مساحة=25π.'},
+      {t:'m',q:'التحويلات التي تحفظ المساحة هي:',o:['الانعكاس والتمدد','الإزاحة والدوران والانعكاس','التمدد فقط','لا شيء'],a:1,e:'الإزاحة والدوران والانعكاس تحفظ المساحة.'},
+      {t:'f',q:'مستطيل طوله ضعف عرضه ومحيطه 36، عرضه = ____.',a:'6',e:'2(2w+w)=36 إذن 6w=36, w=6.'},
+      {t:'m',q:'قطعنا متوازي أضلاع بقطريه إلى 4 مثلثات، كل مثلث مساحته:',o:['ربع مساحة متوازي الأضلاع','نصفه','ثلثه','مساويه'],a:0,e:'كل مثلث يساوي ربع المساحة.'},
+      {t:'b',q:'وسيط المثلث يقسمه إلى مثلثين متساويي المساحة.',a:true,e:'نعم.'},
+      {t:'f',q:'متوازي أضلاع قاعدته 9 وضلعه 6 والزاوية 30°، مساحته = ____.',a:'27',e:'9×6×sin30°=54×0.5=27 سم².'},
+      {t:'m',q:'الشكل الذي مساحته = (d1×d2)/2 هو:',o:['المستطيل','المثلث','المعين','متوازي الأضلاع'],a:2,e:'المعين.'},
+      {t:'f',q:'مساحة مربع قطره 6 = ____.',a:'18',e:'الضلع=6/√2=3√2، المساحة=(3√2)²=18 سم².'},
+      {t:'m',q:'الشكلان المتطابقان هما دائماً:',o:['متكافئان','متشابهان فقط','بنفس المحيط فقط','لا علاقة'],a:0,e:'المتطابقان دائماً متكافئان لأن مساحتيهما متساويتان.'},
+      {t:'m',q:'مساحة مثلث ارتفاعه 12 ومساحته 60، قاعدته = :',o:['5','10','72','720'],a:1,e:'60=(b×12)/2 إذن b=10.'}
+    ]}
   ]},
 
-  // ─── درس 3: الاقترانات المثلثية ───
-  {title:'الاقترانات المثلثية',num:'الدرس الثالث',qs:[
-   {t:'m',q:'على دائرة الوحدة، إذا كانت النقطة ب(س، ص) على ضلع انتهاء الزاوية هـ، فإن جا هـ يساوي:',o:['س','ص','س/ص','ص/س'],a:1,e:'جا هـ = ص (الإحداثي الصادي على دائرة الوحدة).'},
-   {t:'m',q:'على دائرة الوحدة، جتا هـ يساوي:',o:['ص','س','ص/س','س/ص'],a:1,e:'جتا هـ = س (الإحداثي السيني على دائرة الوحدة).'},
-   {t:'m',q:'ظا هـ يساوي:',o:['جا هـ × جتا هـ','جا هـ ÷ جتا هـ','جتا هـ ÷ جا هـ','1 ÷ جا هـ'],a:1,e:'ظا هـ = جا هـ ÷ جتا هـ = ص/س.'},
-   {t:'m',q:'جا 0° يساوي:',o:['0','1','−1','غير معرف'],a:0,e:'جا 0° = 0.'},
-   {t:'m',q:'جتا 0° يساوي:',o:['0','1','−1','غير معرف'],a:1,e:'جتا 0° = 1.'},
-   {t:'m',q:'جا 90° يساوي:',o:['0','1','−1','غير معرف'],a:1,e:'جا 90° = 1.'},
-   {t:'m',q:'جتا 90° يساوي:',o:['0','1','−1','غير معرف'],a:0,e:'جتا 90° = 0.'},
-   {t:'m',q:'جا 180° يساوي:',o:['0','1','−1','غير معرف'],a:0,e:'جا 180° = 0.'},
-   {t:'m',q:'جتا 180° يساوي:',o:['0','1','−1','غير معرف'],a:2,e:'جتا 180° = −1.'},
-   {t:'m',q:'جا 270° يساوي:',o:['0','1','−1','غير معرف'],a:2,e:'جا 270° = −1.'},
-   {t:'m',q:'جتا 270° يساوي:',o:['0','1','−1','غير معرف'],a:0,e:'جتا 270° = 0.'},
-   {t:'m',q:'ظا 90° يساوي:',o:['0','1','−1','غير معرف'],a:3,e:'ظا 90° غير معرف لأن جتا 90° = 0.'},
-   {t:'m',q:'ظا 0° يساوي:',o:['0','1','−1','غير معرف'],a:0,e:'ظا 0° = جا 0° / جتا 0° = 0/1 = 0.'},
-   {t:'m',q:'مدى الاقتران جا هـ هو:',o:['[0, 1]','[−1, 1]','[0, ∞)','(−∞, ∞)'],a:1,e:'مدى جا هـ هو [−1, 1].'},
-   {t:'m',q:'مدى الاقتران جتا هـ هو:',o:['[0, 1]','[−1, 1]','[0, ∞)','(−∞, ∞)'],a:1,e:'مدى جتا هـ هو [−1, 1].'},
-   {t:'m',q:'في الربع الأول، إشارة جا هـ:',o:['موجبة','سالبة','صفر','غير معرف'],a:0,e:'في الربع الأول y > 0 إذن جا هـ موجبة.'},
-   {t:'m',q:'في الربع الثاني، إشارة جتا هـ:',o:['موجبة','سالبة','صفر','غير معرف'],a:1,e:'في الربع الثاني x < 0 إذن جتا هـ سالبة.'},
-   {t:'m',q:'في الربع الثالث، إشارة جا هـ:',o:['موجبة','سالبة','صفر','غير معرف'],a:1,e:'في الربع الثالث y < 0 إذن جا هـ سالبة.'},
-   {t:'m',q:'في الربع الرابع، إشارة جتا هـ:',o:['موجبة','سالبة','صفر','غير معرف'],a:0,e:'في الربع الرابع x > 0 إذن جتا هـ موجبة.'},
-   {t:'m',q:'في أي ربع تكون جا هـ موجبة وجتا هـ سالبة؟',o:['الأول','الثاني','الثالث','الرابع'],a:1,e:'الربع الثاني: y > 0 وx < 0.'},
-   {t:'m',q:'في أي ربع تكون كلتا جا هـ وجتا هـ سالبتين؟',o:['الأول','الثاني','الثالث','الرابع'],a:2,e:'الربع الثالث: x < 0 وy < 0.'},
-   {t:'m',q:'في أي ربع تكون جا هـ سالبة وجتا هـ موجبة؟',o:['الأول','الثاني','الثالث','الرابع'],a:3,e:'الربع الرابع: y < 0 وx > 0.'},
-   {t:'m',q:'إذا كانت النقطة ب(−3، 4) على ضلع انتهاء الزاوية هـ، فجا هـ يساوي:',o:['−3/5','3/5','4/5','−4/5'],a:2,e:'ر = √(9+16) = 5، جا هـ = 4/5.'},
-   {t:'m',q:'إذا كانت النقطة ب(3، −4) على ضلع انتهاء الزاوية هـ، فجتا هـ يساوي:',o:['3/5','−3/5','4/5','−4/5'],a:0,e:'ر = 5، جتا هـ = 3/5.'},
-   {t:'m',q:'جا(180° − هـ) يساوي:',o:['جا هـ','−جا هـ','جتا هـ','−جتا هـ'],a:0,e:'جا(180° − هـ) = جا هـ.'},
-   {t:'m',q:'جتا(180° − هـ) يساوي:',o:['جتا هـ','−جتا هـ','جا هـ','−جا هـ'],a:1,e:'جتا(180° − هـ) = −جتا هـ.'},
-   {t:'m',q:'قيمة 2جا 30° × جتا 30° تساوي:',o:['√3/4','√3/2','1/2','1'],a:1,e:'2 × (1/2) × (√3/2) = √3/2 = جا 60°.'},
-   {t:'m',q:'جا 120° يساوي:',o:['1/2','√3/2','−1/2','−√3/2'],a:1,e:'جا 120° = جا(180°−60°) = جا 60° = √3/2.'},
-   {t:'m',q:'جتا 120° يساوي:',o:['1/2','−1/2','√3/2','−√3/2'],a:1,e:'جتا 120° = −جتا 60° = −1/2.'},
-   {t:'m',q:'جا 330° يساوي:',o:['1/2','−1/2','√3/2','−√3/2'],a:1,e:'جا 330° = جا(360°−30°) = −جا 30° = −1/2.'},
-   {t:'m',q:'جتا 330° يساوي:',o:['1/2','−1/2','√3/2','−√3/2'],a:2,e:'جتا 330° = جتا 30° = √3/2.'},
-   {t:'m',q:'جا 210° يساوي:',o:['1/2','−1/2','√3/2','−√3/2'],a:1,e:'210° في الربع الثالث، جا 210° = −1/2.'},
-   {t:'m',q:'جتا 240° يساوي:',o:['1/2','−1/2','√3/2','−√3/2'],a:1,e:'جتا 240° = −جتا 60° = −1/2.'},
-   {t:'m',q:'إذا كانت جا هـ = 3/5 في الربع الأول، فجتا هـ يساوي:',o:['4/5','−4/5','3/4','5/3'],a:0,e:'جتا هـ = √(1 − 9/25) = √(16/25) = 4/5.'},
-   {t:'m',q:'إذا كانت جتا هـ = −4/5 في الربع الثاني، فجا هـ يساوي:',o:['3/5','−3/5','4/5','−4/5'],a:0,e:'جا هـ = √(1 − 16/25) = 3/5 (موجبة في الربع الثاني).'},
-   {t:'b',q:'جا²هـ + جتا²هـ = 1 لأي قيمة للزاوية هـ.',a:true,e:'نعم، المتطابقة الفيثاغورسية الأساسية.'},
-   {t:'b',q:'جا(−هـ) = −جا هـ.',a:true,e:'نعم، جا هـ دالة فردية.'},
-   {t:'b',q:'جتا(−هـ) = −جتا هـ.',a:false,e:'خطأ، جتا هـ دالة زوجية: جتا(−هـ) = جتا هـ.'},
-   {t:'b',q:'قيمة جا هـ تتراوح دائماً بين −1 و1.',a:true,e:'نعم، مدى جا هـ = [−1, 1].'},
-   {t:'b',q:'ظا هـ معرف لجميع قيم هـ.',a:false,e:'خطأ، ظا هـ غير معرف عند هـ = 90° + 180n°.'},
-   {t:'b',q:'جا 150° = جا 30°.',a:true,e:'نعم، جا(180°−30°) = جا 30° = 1/2.'},
-   {t:'b',q:'جتا 150° = جتا 30°.',a:false,e:'خطأ، جتا 150° = −جتا 30° = −√3/2.'},
-   {t:'b',q:'جا(هـ + 360°) = جا هـ.',a:true,e:'نعم، الاقتران جا هـ دوري بدورة 360°.'},
-   {t:'b',q:'في الربع الأول جميع الاقترانات المثلثية الثلاثة الرئيسية موجبة.',a:true,e:'نعم، في الربع الأول: جا > 0، جتا > 0، ظا > 0.'},
-   {t:'f',q:'جا 30° = ____.',a:'1/2',e:'جا 30° = 1/2.'},
-   {t:'f',q:'جتا 30° = ____.',a:'√3/2',e:'جتا 30° = √3/2.'},
-   {t:'f',q:'ظا 30° = ____.',a:'√3/3',e:'ظا 30° = (1/2)/(√3/2) = 1/√3 = √3/3.'},
-   {t:'f',q:'جا 45° = ____.',a:'√2/2',e:'جا 45° = √2/2.'},
-   {t:'f',q:'جتا 45° = ____.',a:'√2/2',e:'جتا 45° = √2/2.'},
-   {t:'f',q:'ظا 45° = ____.',a:'1',e:'ظا 45° = (√2/2)/(√2/2) = 1.'},
-   {t:'f',q:'جا 60° = ____.',a:'√3/2',e:'جا 60° = √3/2.'},
-   {t:'f',q:'جتا 60° = ____.',a:'1/2',e:'جتا 60° = 1/2.'},
-   {t:'f',q:'ظا 60° = ____.',a:'√3',e:'ظا 60° = (√3/2)/(1/2) = √3.'},
-   {t:'f',q:'جا 360° = ____.',a:'0',e:'جا 360° = جا 0° = 0.'},
-   {t:'f',q:'جتا 360° = ____.',a:'1',e:'جتا 360° = جتا 0° = 1.'},
-   {t:'f',q:'جا 135° = ____.',a:'√2/2',e:'جا 135° = جا(180°−45°) = جا 45° = √2/2.'},
-   {t:'f',q:'جتا 135° = ____.',a:'−√2/2',e:'جتا 135° = −جتا 45° = −√2/2.'},
-   {t:'f',q:'جا 300° = ____.',a:'−√3/2',e:'جا 300° = −جا 60° = −√3/2.'},
-   {t:'f',q:'جتا 300° = ____.',a:'1/2',e:'جتا 300° = جتا 60° = 1/2.'},
-   {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند هـ = 0° هي (____).',a:'(1, 0)',e:'النقطة (1, 0).'},
-   {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند هـ = 90° هي (____).',a:'(0, 1)',e:'النقطة (0, 1).'},
-   {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند هـ = 180° هي (____).',a:'(−1, 0)',e:'النقطة (−1, 0).'},
-   {t:'f',q:'إحداثيات نقطة التقاطع مع دائرة الوحدة عند هـ = 270° هي (____).',a:'(0, −1)',e:'النقطة (0, −1).'},
-   {t:'f',q:'جا(π/6) = ____.',a:'1/2',e:'π/6 = 30°، جا 30° = 1/2.'},
-   {t:'f',q:'جتا(π/3) = ____.',a:'1/2',e:'π/3 = 60°، جتا 60° = 1/2.'},
-   {t:'f',q:'جا(π/4) = ____.',a:'√2/2',e:'π/4 = 45°، جا 45° = √2/2.'},
-   {t:'f',q:'جا 150° = ____.',a:'1/2',e:'جا(180°−30°) = جا 30° = 1/2.'},
-   {t:'f',q:'جتا 150° = ____.',a:'−√3/2',e:'جتا 150° = −جتا 30° = −√3/2.'},
-   {t:'f',q:'جا 270° + جتا 180° = ____.',a:'−2',e:'−1 + (−1) = −2.'},
-   {t:'f',q:'جتا 0° + جا 90° = ____.',a:'2',e:'1 + 1 = 2.'},
-   {t:'f',q:'إذا كانت النقطة (−√3/2، −1/2) على دائرة الوحدة، فجا هـ = ____.',a:'−1/2',e:'جا هـ = y = −1/2.'},
-   {t:'f',q:'إذا كانت جا هـ = 5/13 في الربع الأول، فظا هـ = ____.',a:'5/12',e:'جتا هـ = 12/13، ظا هـ = (5/13)/(12/13) = 5/12.'},
-   {t:'f',q:'جتا(π/4) + جا(π/4) = ____.',a:'√2',e:'√2/2 + √2/2 = √2.'},
-   {t:'f',q:'جا²30° + جتا²30° = ____.',a:'1',e:'(1/2)² + (√3/2)² = 1/4 + 3/4 = 1.'}
-  ]},
+  // ==============================
+  // UNIT 6: الرياضيات المالية
+  // ==============================
+  { name:'الرياضيات المالية', num:'الوحدة السادسة', lessons:[
+    { title:'الأسهم', num:'الدرس الأول', qs:[
+      {t:'m',q:'السهم هو:',o:['قرض تمنحه للشركة','حصة ملكية في رأس مال الشركة','عقد تأمين','سند دين'],a:1,e:'السهم حصة ملكية في الشركة.'},
+      {t:'m',q:'القيمة الاسمية للسهم هي:',o:['سعره في السوق','القيمة المدونة عند الإصدار','ربح السهم','قيمته عند البيع'],a:1,e:'القيمة الاسمية مدونة على السهم عند إصداره.'},
+      {t:'m',q:'سعر السهم في السوق يسمى:',o:['القيمة الاسمية','القيمة السوقية','القيمة الدفترية','القيمة الاستردادية'],a:1,e:'القيمة السوقية.'},
+      {t:'m',q:'إذا اشترى شخص 100 سهم بـ 5 دنانير/سهم، كلفته:',o:['100','500','105','5000'],a:1,e:'100×5=500 دينار.'},
+      {t:'m',q:'عائد السهم = :',o:['(ربح السهم/القيمة السوقية)×100%','القيمة السوقية×100%','(القيمة الاسمية/سعر الشراء)×100%','ربح السهم×عدد الأسهم'],a:0,e:'(ربح السهم/سعر الشراء)×100%.'},
+      {t:'m',q:'إذا كانت نسبة الأرباح 8% وقيمة السهم الاسمية 50 دينار، ربح السهم:',o:['8','4','400','0.8'],a:1,e:'8%×50=4 دنانير.'},
+      {t:'f',q:'اشترى مستثمر 200 سهم بـ 8 دنانير وباعها بـ 10، ربحه = ____ دينار.',a:'400',e:'(10-8)×200=400 دينار.'},
+      {t:'b',q:'حامل السهم يعتبر دائناً للشركة.',a:false,e:'خطأ، حامل السهم مالك (شريك) وليس دائناً.'},
+      {t:'b',q:'أرباح الأسهم مضمونة قانونياً.',a:false,e:'خطأ، تعتمد على أداء الشركة.'},
+      {t:'m',q:'رأس مال الشركة = :',o:['عدد الأسهم','القيمة الاسمية×عدد الأسهم','القيمة السوقية×عدد الأسهم','الأرباح الموزعة'],a:1,e:'القيمة الاسمية × عدد الأسهم.'},
+      {t:'f',q:'شركة رأس مالها 1,000,000 دينار وقيمة السهم الاسمية 10، عدد الأسهم = ____.',a:'100,000',e:'1,000,000/10=100,000 سهم.'},
+      {t:'m',q:'إذا كانت قيمة سهم 100 دينار وتوزيع الأرباح 10، العائد السنوي:',o:['10%','100%','1%','90%'],a:0,e:'(10/100)×100%=10%.'},
+      {t:'b',q:'الأسهم الممتازة لها أولوية في توزيع الأرباح.',a:true,e:'نعم.'},
+      {t:'m',q:'إذا ارتفع سعر السهم من 10 إلى 12 دينار، نسبة الزيادة:',o:['10%','12%','20%','2%'],a:2,e:'(12-10)/10×100%=20%.'},
+      {t:'f',q:'اشترى شخص سهماً بـ 15 ديناراً وقيمته الاسمية 10، دفع ____ دينار علاوة.',a:'5',e:'15-10=5 دنانير.'},
+      {t:'m',q:'إذا وزعت الشركة 1 دينار ربح واشترى المستثمر السهم بـ 20 ديناراً، العائد:',o:['5%','10%','20%','1%'],a:0,e:'(1/20)×100%=5%.'},
+      {t:'b',q:'قيمة السهم السوقية ثابتة.',a:false,e:'خطأ، تتغير يومياً في البورصة.'},
+      {t:'f',q:'شركة أصدرت 50,000 سهم بقيمة اسمية 2 دينار، رأس مالها = ____ دينار.',a:'100,000',e:'50,000×2=100,000.'},
+      {t:'m',q:'عائد سهم اشتري بـ 40 ديناراً ويوزع 3 دنانير ربح:',o:['3%','7.5%','40%','13%'],a:1,e:'(3/40)×100%=7.5%.'},
+      {t:'m',q:'الشركة المساهمة العامة:',o:['يملكها شخص واحد','يشترك فيها أفراد محدودون','تطرح أسهمها للاكتتاب العام','حكومية بالكامل'],a:2,e:'تطرح أسهمها للاكتتاب العام.'},
+      {t:'m',q:'الفرق بين سعر الشراء وسعر البيع للسهم يسمى:',o:['الكوبون','مكسب/خسارة رأسمالية','التوزيعات','القيمة الدفترية'],a:1,e:'المكسب أو الخسارة الرأسمالية.'},
+      {t:'f',q:'إذا وزعت شركة 5% أرباحاً وقيمة السهم الاسمية 10، ربح السهم = ____ دينار.',a:'0.5',e:'5%×10=0.5 دينار.'},
+      {t:'b',q:'حامل السهم مسؤول عن ديون الشركة بما يزيد على قيمة أسهمه.',a:false,e:'خطأ، مسؤوليته محدودة بقيمة أسهمه.'},
+      {t:'m',q:'إذا اشترى مستثمر 1000 سهم بـ 5 دنانير وارتفع السعر إلى 7، الربح:',o:['1000','2000','5000','7000'],a:1,e:'(7-5)×1000=2000 دينار.'},
+      {t:'f',q:'إذا خسر مستثمر 10% على 10,000 دينار، خسارته = ____ دينار.',a:'1000',e:'10%×10,000=1000 دينار.'},
+      {t:'m',q:'ربح الشركة 100,000 دينار وعدد الأسهم 50,000، ربح السهم:',o:['0.5','2','5','10'],a:1,e:'100,000/50,000=2 دينار.'},
+      {t:'m',q:'القيمة الدفترية للسهم = :',o:['القيمة السوقية','حقوق المساهمين/عدد الأسهم','القيمة الاسمية','الأرباح/عدد الأسهم'],a:1,e:'حقوق المساهمين/عدد الأسهم.'},
+      {t:'f',q:'مستثمر يمتلك 5% من شركة برأس مال 2,000,000، قيمة حصته = ____ دينار.',a:'100,000',e:'5%×2,000,000=100,000.'},
+      {t:'b',q:'توزيعات الأرباح تُخصم من أرباح الشركة وليس من رأس مالها.',a:true,e:'نعم.'},
+      {t:'m',q:'عدد الأسهم التي تعطيك 10% من حقوق التصويت في شركة ذات 1000 سهم:',o:['10','100','200','500'],a:1,e:'10%×1000=100 سهم.'},
+      {t:'f',q:'إذا كانت قيمة سهم السوقية 25 ديناراً وارتفعت 20%، تصبح = ____ ديناراً.',a:'30',e:'25×1.2=30 دينار.'},
+      {t:'m',q:'يقال إن السهم يتداول بعلاوة إذا كانت قيمته السوقية:',o:['أقل من الاسمية','مساوية للاسمية','أكبر من الاسمية','صفراً'],a:2,e:'التداول بعلاوة: السوقية > الاسمية.'},
+      {t:'m',q:'انخفاض سعر السهم يعني للمستثمر:',o:['ربح','خسارة رأسمالية','لا شيء','زيادة توزيعات'],a:1,e:'خسارة رأسمالية محتملة.'},
+      {t:'f',q:'مستثمر اشترى 200 سهم بـ 10 دنانير وكانت التوزيعات 8%، إجمالي التوزيعات = ____ دينار.',a:'160',e:'ربح السهم=0.8 دينار، 200×0.8=160 دينار.'},
+      {t:'m',q:'سهم قيمته الاسمية 5 يباع بـ 8 في السوق، العلاوة:',o:['3 دنانير','5 دنانير','8 دنانير','13 دنانير'],a:0,e:'8-5=3 دنانير.'},
+      {t:'f',q:'إذا انخفض سعر السهم من 20 إلى 16 ديناراً، نسبة الانخفاض = ____.',a:'20%',e:'(20-16)/20×100%=20%.'},
+      {t:'b',q:'ارتفاع أسعار الأسهم يفيد المستثمرين الذين يمتلكونها.',a:true,e:'نعم.'},
+      {t:'m',q:'الاكتتاب في أسهم شركة جديدة يعني:',o:['شراء من السوق','الاشتراك في إصدار أسهم جديدة','بيع الأسهم','الاقتراض من الشركة'],a:1,e:'الاشتراك في الإصدار الأولي.'},
+      {t:'b',q:'عدد الأسهم المصدرة يمكن أن يزيد بإصدار جديد.',a:true,e:'نعم.'},
+      {t:'m',q:'السوق الثانوية للأسهم هي سوق:',o:['إصدار جديد','تداول الأسهم المصدرة بين المستثمرين','إصدار سندات','إقراض الأموال'],a:1,e:'السوق الثانوية لتداول الأسهم المصدرة مسبقاً.'},
+      {t:'f',q:'نسبة الأرباح = (ربح السهم / ____ ) × 100%.',a:'القيمة الاسمية',e:'تُحسب على أساس القيمة الاسمية.'},
+      {t:'m',q:'السهم الممتاز يمتاز بـ:',o:['حق التصويت المطلق','أولوية في الأرباح والتصفية','ملكية أكبر','عائد مضمون'],a:1,e:'أولوية في الأرباح والتصفية.'},
+      {t:'b',q:'حامل السهم العادي يصوت في اجتماعات الشركة.',a:true,e:'نعم.'},
+      {t:'f',q:'شركة رأس مالها 500,000 دينار بقيمة اسمية 5 دنانير/سهم، عدد الأسهم = ____.',a:'100,000',e:'500,000/5=100,000.'},
+      {t:'m',q:'العائد الكلي للمستثمر في الأسهم = :',o:['التوزيعات فقط','المكسب الرأسمالي فقط','التوزيعات+المكسب الرأسمالي','لا شيء مضمون'],a:2,e:'العائد الكلي = توزيعات + مكاسب رأسمالية.'},
+      {t:'m',q:'قيمة سهم اسمية 10 دنانير يتداول بـ 7 دنانير، يقال إنه يتداول:',o:['بعلاوة','بالقيمة الاسمية','بخصم','بسعر استرداد'],a:2,e:'7<10 إذن يتداول بخصم.'},
+      {t:'f',q:'مستثمر اشترى سهماً بـ 12 وباعه بـ 15، ربحه من السهم = ____ دينار.',a:'3',e:'15-12=3 دنانير.'},
+      {t:'b',q:'الأسهم العادية لها أولوية في الأرباح قبل الممتازة.',a:false,e:'خطأ، الممتازة لها الأولوية.'},
+      {t:'f',q:'إذا ربح مستثمر 15% على استثمار 20,000 دينار، ربحه = ____ دينار.',a:'3000',e:'15%×20,000=3000 دينار.'},
+      {t:'m',q:'الشركة تحقق 500,000 ربح ولديها 250,000 سهم، ربح السهم:',o:['0.5','2','5','10'],a:1,e:'500,000/250,000=2 دينار.'}
+    ]},
+    { title:'السندات والتأمين', num:'الدرس الثاني والثالث', qs:[
+      {t:'m',q:'السند هو:',o:['حصة ملكية','أداة دين تصدرها الشركات أو الحكومات','عقد تأمين','حساب مصرفي'],a:1,e:'السند أداة دين.'},
+      {t:'m',q:'الكوبون في السند هو:',o:['سعر السند','القيمة الاسمية','الفائدة الدورية','تاريخ الاستحقاق'],a:2,e:'الفائدة الدورية للسند.'},
+      {t:'m',q:'تاريخ الاستحقاق هو:',o:['تاريخ شراء السند','تاريخ دفع الفائدة','التاريخ الذي يُعاد فيه المبلغ الأصلي','تاريخ الإصدار'],a:2,e:'يوم سداد المبلغ الأصلي.'},
+      {t:'m',q:'حامل السند بالنسبة للشركة هو:',o:['مالك','دائن','مدير','مساهم'],a:1,e:'حامل السند دائن.'},
+      {t:'m',q:'سند بقيمة اسمية 1000 دينار وكوبون 8%، الفائدة السنوية:',o:['8','80','800','8000'],a:1,e:'8%×1000=80 ديناراً.'},
+      {t:'f',q:'سند بقيمة اسمية 500 وكوبون 10%، الفائدة السنوية = ____ دينار.',a:'50',e:'10%×500=50 دينار.'},
+      {t:'m',q:'الفائدة البسيطة = :',o:['P×r^t','P×r×t','P/(r×t)','P+r+t'],a:1,e:'الفائدة البسيطة = P×r×t.'},
+      {t:'m',q:'مبلغ 10,000 بفائدة 5% لـ 3 سنوات، إجمالي الفائدة:',o:['500','1500','15000','1000'],a:1,e:'10,000×5%×3=1500.'},
+      {t:'b',q:'حامل السند يحق له التصويت في اجتماعات الشركة.',a:false,e:'خطأ، حامل السند دائن لا حق له في التصويت.'},
+      {t:'b',q:'السند أكثر أماناً من السهم من حيث الدخل.',a:true,e:'نعم، فائدة السند ثابتة ومضمونة.'},
+      {t:'m',q:'إذا ارتفعت أسعار الفائدة السوقية، أسعار السندات القائمة:',o:['ترتفع','تنخفض','لا تتغير','تُلغى'],a:1,e:'علاقة عكسية: الفائدة ↑ والسندات ↓.'},
+      {t:'f',q:'سند استحقاقه 5 سنوات وكوبونه 60 دينار/سنة، إجمالي الفوائد = ____ دينار.',a:'300',e:'60×5=300 دينار.'},
+      {t:'m',q:'السند يتداول بخصم إذا كان سعره السوقي:',o:['أكبر من الاسمية','مساوياً للاسمية','أقل من الاسمية','صفراً'],a:2,e:'أقل من القيمة الاسمية.'},
+      {t:'m',q:'السند يتداول بعلاوة إذا كان سعره السوقي:',o:['أكبر من الاسمية','مساوياً للاسمية','أقل من الاسمية','صفراً'],a:0,e:'أكبر من القيمة الاسمية.'},
+      {t:'f',q:'سند اشتري بـ 800 دينار وكوبونه 60 سنوياً، العائد الجاري = ____.',a:'7.5%',e:'(60/800)×100%=7.5%.'},
+      {t:'m',q:'في حالة إفلاس الشركة يُسدد لحاملي السندات:',o:['بعد المساهمين','قبل المساهمين','بالتزامن مع المساهمين','لا شيء'],a:1,e:'حاملو السندات (الدائنون) لهم الأولوية.'},
+      {t:'m',q:'المبلغ المتراكم بالفائدة البسيطة = :',o:['P×r×t','P+P×r×t','P×(1+r)^t','P/(1+r×t)'],a:1,e:'المتراكم = P + P×r×t.'},
+      {t:'f',q:'مبلغ 5000 بفائدة 4% لسنة واحدة، الفائدة = ____ دينار.',a:'200',e:'5000×4%×1=200.'},
+      {t:'m',q:'قانون الفائدة المركبة للمبلغ المتراكم:',o:['A=P×r×t','A=P(1+r)^n','A=P+rn','A=P/r^n'],a:1,e:'A=P(1+r)^n.'},
+      {t:'f',q:'1000 دينار بفائدة مركبة 10% لسنتين، المتراكم = ____ دينار.',a:'1210',e:'1000×(1.1)²=1210.'},
+      {t:'b',q:'الفائدة المركبة تعطي عائداً أعلى من البسيطة على المدى الطويل.',a:true,e:'نعم.'},
+      {t:'b',q:'السندات الحكومية تعتبر من أأمن الاستثمارات.',a:true,e:'نعم.'},
+      {t:'f',q:'سند بكوبون 9% وقيمة اسمية 1000، الكوبون السنوي = ____ دينار.',a:'90',e:'9%×1000=90.'},
+      {t:'m',q:'التأمين هو عقد يدفع فيه المؤمَّن له أقساطاً مقابل:',o:['حصة في الشركة','تغطية مالية عند وقوع خسارة','قرض مصرفي','عائد ثابت'],a:1,e:'تغطية مالية عند وقوع الخسارة.'},
+      {t:'m',q:'القسط في التأمين هو:',o:['التعويض المدفوع عند الحادث','المبلغ الدوري الذي يدفعه المؤمَّن له','قيمة العقد الكلية','القيمة الاسمية'],a:1,e:'المبلغ الدوري.'},
+      {t:'m',q:'التعويض في التأمين هو:',o:['القسط المدفوع','المبلغ الذي تدفعه شركة التأمين عند الحادث','نوع من الربح','عمولة الوسيط'],a:1,e:'المبلغ الذي تدفعه شركة التأمين.'},
+      {t:'f',q:'قسط شهري 50 ديناراً، القسط السنوي = ____ ديناراً.',a:'600',e:'50×12=600.'},
+      {t:'m',q:'مبدأ التعويض في التأمين يعني:',o:['الربح من الحادث','إعادة المؤمَّن له لوضعه قبل الحادث','ضمان الأرباح','رد القسط'],a:1,e:'إعادة الوضع المادي لما قبل الحادث.'},
+      {t:'b',q:'التأمين يلغي المخاطر تماماً.',a:false,e:'خطأ، ينقل المخاطرة المالية إلى شركة التأمين.'},
+      {t:'b',q:'المؤمَّن له يحصل على ربح إذا لم يقع الحادث.',a:false,e:'خطأ، يفقد القسط دون تعويض.'},
+      {t:'m',q:'نسبة القسط إلى مبلغ التأمين تسمى:',o:['الكوبون','معدل القسط','معدل التعويض','معدل الخسارة'],a:1,e:'معدل القسط أو سعر التأمين.'},
+      {t:'f',q:'إذا كان مبلغ التأمين 50,000 دينار ومعدل القسط 2%، القسط السنوي = ____ دينار.',a:'1000',e:'2%×50,000=1000.'},
+      {t:'m',q:'التأمين الإلزامي في معظم الدول يشمل:',o:['التأمين على الحياة','التأمين على السيارات','التأمين على المنزل','التأمين الصحي'],a:1,e:'التأمين على السيارات إلزامي في معظم الدول.'},
+      {t:'b',q:'القسط الأعلى يعني عادةً تغطية أوسع أو مخاطر أعلى.',a:true,e:'نعم.'},
+      {t:'f',q:'منزل قيمته 80,000 دينار وقسط التأمين عليه 0.5%، القسط السنوي = ____ دينار.',a:'400',e:'0.5%×80,000=400.'},
+      {t:'m',q:'مبلغ التحمل في التأمين هو:',o:['القسط الإجمالي','الجزء الذي يتحمله المؤمَّن له من الخسارة','مبلغ التأمين كاملاً','الفائدة المضافة'],a:1,e:'الجزء الذي يتحمله المؤمَّن له قبل أن تدفع شركة التأمين.'},
+      {t:'f',q:'حادث خسارته 10,000 والتحمل 500، تعويض الشركة = ____ دينار.',a:'9500',e:'10,000-500=9500.'},
+      {t:'m',q:'مبدأ حسن النية في التأمين يعني:',o:['الثقة المطلقة','تبادل المعلومات الصحيحة الكاملة','القسط المنخفض','التعويض المسبق'],a:1,e:'إفصاح الطرفين عن المعلومات الصحيحة.'},
+      {t:'b',q:'شركات التأمين تستثمر الأقساط التي تجمعها.',a:true,e:'نعم.'},
+      {t:'f',q:'إذا كان قسط تأمين سيارة 800 دينار سنوياً، القسط الشهري = ____ دينار.',a:'66.67',e:'800/12≈66.67.'},
+      {t:'m',q:'مبدأ التعويض يمنع:',o:['الحصول على أي تعويض','الاستفادة من التأمين أكثر من قيمة الخسارة الفعلية','دفع الأقساط','أي مطالبة'],a:1,e:'يمنع الربح من التأمين.'},
+      {t:'f',q:'وثيقة تأمين تغطي 100,000 دينار بقسط 1.5%، القسط السنوي = ____ دينار.',a:'1500',e:'1.5%×100,000=1500.'},
+      {t:'m',q:'التأمين الصحي يغطي:',o:['أضرار السيارات','نفقات العلاج الطبي','الوفاة فقط','الممتلكات'],a:1,e:'نفقات العلاج الطبي.'},
+      {t:'b',q:'التأمين يمكن أن يكون وسيلة للادخار.',a:true,e:'نعم، بعض أنواعه تجمع التأمين والادخار.'},
+      {t:'f',q:'نسبة الخسارة = (التعويضات/الأقساط)×100%. إذا كانت التعويضات 40,000 والأقساط 80,000، النسبة = ____.',a:'50%',e:'(40,000/80,000)×100%=50%.'},
+      {t:'m',q:'مبلغ 8000 بفائدة مركبة 5% لسنة، المتراكم = :',o:['8040','8400','8500','8800'],a:1,e:'8000×1.05=8400.'},
+      {t:'f',q:'فائدة بسيطة على 15,000 بمعدل 6% لسنتين = ____ دينار.',a:'1800',e:'15,000×6%×2=1800.'},
+      {t:'m',q:'مبلغ 20,000 بفائدة 3% لـ 4 سنوات، المبلغ المتراكم (بسيطة) = :',o:['22,000','22,400','23,000','24,000'],a:1,e:'الفائدة=20,000×3%×4=2400، المجموع=22,400.'},
+      {t:'b',q:'السند أداة ملكية مثل السهم.',a:false,e:'خطأ، السند أداة دين والسهم أداة ملكية.'},
+      {t:'m',q:'إذا انخفضت أسعار الفائدة السوقية، أسعار السندات القائمة:',o:['تنخفض','ترتفع','لا تتغير','تُلغى'],a:1,e:'علاقة عكسية: الفائدة ↓ والسندات ↑.'},
+      {t:'f',q:'مبلغ 12,000 بفائدة بسيطة 5% لـ 3 سنوات، المتراكم = ____ دينار.',a:'13,800',e:'الفائدة=12,000×5%×3=1800، المتراكم=13,800.'},
+      {t:'m',q:'التأمين على الحياة الكامل يختلف عن المؤقت في أنه:',o:['أرخص','لمدة محددة','يغطي مدى الحياة وله قيمة استردادية','لا يغطي الوفاة'],a:2,e:'يغطي مدى الحياة وله قيمة استردادية.'},
+      {t:'m',q:'إعادة التأمين هي:',o:['تجديد عقد التأمين','قيام شركة التأمين بالتأمين على جزء من مخاطرها لدى شركة أخرى','نقل العميل لشركة أخرى','إلغاء التأمين'],a:1,e:'شركة التأمين تؤمن على جزء من مخاطرها.'},
+      {t:'f',q:'شخص دفع قسط 1200 دينار/سنة لـ 10 سنوات، إجمالي ما دفع = ____ دينار.',a:'12,000',e:'1200×10=12,000.'},
+      {t:'b',q:'يمكن للشخص التأمين بوثائق متعددة لنفس الخطر.',a:true,e:'نعم، لكن مجموع التعويضات لا يتجاوز الخسارة الفعلية.'},
+      {t:'f',q:'قسط تأمين صحي شهري 120 ديناراً، سنوياً = ____ ديناراً.',a:'1440',e:'120×12=1440.'},
+      {t:'b',q:'الخطر القابل للتأمين يجب أن يكون عشوائياً وقابلاً للقياس.',a:true,e:'نعم.'}
+    ]}
+  ]}
+];
 
-  // ─── درس 4: التمثيل البياني ───
-  {title:'التمثيل البياني للاقترانات المثلثية',num:'الدرس الرابع',qs:[
-   {t:'m',q:'الدورة الأساسية للاقتران جا هـ هي:',o:['90°','180°','270°','360°'],a:3,e:'الاقتران جا هـ دوري بدورة 360°.'},
-   {t:'m',q:'الدورة الأساسية للاقتران جتا هـ هي:',o:['90°','180°','270°','360°'],a:3,e:'الاقتران جتا هـ دوري بدورة 360°.'},
-   {t:'m',q:'أكبر قيمة يأخذها الاقتران جا هـ هي:',o:['0','1','2','∞'],a:1,e:'أكبر قيمة جا هـ = 1 (عند هـ = 90°).'},
-   {t:'m',q:'أصغر قيمة يأخذها الاقتران جا هـ هي:',o:['−2','−1','0','1'],a:1,e:'أصغر قيمة جا هـ = −1 (عند هـ = 270°).'},
-   {t:'m',q:'الاقتران جا هـ يصل إلى قيمته العظمى 1 عند:',o:['هـ = 0°','هـ = 90°','هـ = 180°','هـ = 270°'],a:1,e:'جا 90° = 1.'},
-   {t:'m',q:'الاقتران جتا هـ يصل إلى قيمته العظمى 1 عند:',o:['هـ = 0°','هـ = 90°','هـ = 180°','هـ = 270°'],a:0,e:'جتا 0° = 1.'},
-   {t:'m',q:'الاقتران جا هـ يساوي 0 عند:',o:['هـ = 0° فقط','هـ = 90° و270°','هـ = 0° و180° و360°','هـ = 90° فقط'],a:2,e:'جا هـ = 0 عند 0° و180° و360°...'},
-   {t:'m',q:'الاقتران جتا هـ يساوي 0 عند:',o:['هـ = 0° و180°','هـ = 90° و270°','هـ = 90° فقط','هـ = 0° فقط'],a:1,e:'جتا هـ = 0 عند 90° و270°...'},
-   {t:'m',q:'الاقتران جا هـ يساوي 1/2 عند:',o:['30° فقط','30° و150°','60° و120°','45° فقط'],a:1,e:'جا 30° = جا 150° = 1/2.'},
-   {t:'m',q:'الاقتران جتا هـ يساوي −1/2 عند (في [0°, 360°]):',o:['120° و240°','60° و300°','150° و210°','90° و270°'],a:2,e:'جتا 150° = جتا 210° = −1/2.'},
-   {t:'m',q:'الفترة الأساسية للاقتران جا(2هـ) هي:',o:['90°','180°','270°','360°'],a:1,e:'الفترة = 360°/2 = 180°.'},
-   {t:'m',q:'الفترة الأساسية للاقتران جتا(هـ/2) هي:',o:['180°','360°','540°','720°'],a:3,e:'الفترة = 360° ÷ (1/2) = 720°.'},
-   {t:'m',q:'الاتساع (السعة) للاقتران 3جا هـ هو:',o:['1','2','3','6'],a:2,e:'الاتساع = |3| = 3.'},
-   {t:'m',q:'اتساع الاقتران −2جتا هـ هو:',o:['−2','2','4','1'],a:1,e:'الاتساع = |−2| = 2.'},
-   {t:'m',q:'منحنى جا هـ يبدأ عند النقطة (0°, __) ثم يصعد:',o:['(0°, 1)','(0°, 0)','(0°, −1)','(0°, 1/2)'],a:1,e:'جا 0° = 0، يبدأ المنحنى عند (0°, 0).'},
-   {t:'m',q:'منحنى جتا هـ يبدأ عند النقطة (0°, __):',o:['(0°, 0)','(0°, 1)','(0°, −1)','(0°, 1/2)'],a:1,e:'جتا 0° = 1، يبدأ عند (0°, 1).'},
-   {t:'m',q:'الاقتران جا هـ يتناقص في الفترة:',o:['[0°, 90°]','[90°, 270°]','[270°, 360°]','[0°, 180°]'],a:1,e:'جا هـ يتناقص من 90° إلى 270°.'},
-   {t:'m',q:'الاقتران جا هـ يتزايد في الفترة:',o:['[90°, 270°]','[0°, 90°]','[180°, 360°]','[90°, 180°]'],a:1,e:'جا هـ يتزايد من 0° إلى 90° ومن 270° إلى 360°.'},
-   {t:'m',q:'الاقتران ظا هـ دوري بدورة:',o:['90°','180°','270°','360°'],a:1,e:'الاقتران ظا هـ دوري بدورة 180°.'},
-   {t:'m',q:'ظا هـ يساوي 1 عند:',o:['0°','45°','90°','135°'],a:1,e:'ظا 45° = 1.'},
-   {t:'m',q:'ظا هـ يساوي −1 عند (في [0°, 360°]):',o:['90°','135°','180°','225°'],a:1,e:'ظا 135° = −1.'},
-   {t:'m',q:'منحنى جا هـ وجتا هـ يتقاطعان (في [0°, 360°]) عند:',o:['45° و135°','45° و225°','45° و315°','90° و270°'],a:1,e:'جا هـ = جتا هـ عند 45° و225°.'},
-   {t:'m',q:'الاقتران الذي منحناه يقطع محور الصادات عند النقطة (0°, 1) هو:',o:['جا هـ','جتا هـ','ظا هـ','جميعها'],a:1,e:'جتا 0° = 1، منحنى جتا يقطع عند (0°, 1).'},
-   {t:'b',q:'الاقتران جا هـ زوجي.',a:false,e:'خطأ، جا هـ دالة فردية: جا(−هـ) = −جا هـ.'},
-   {t:'b',q:'الاقتران جتا هـ زوجي.',a:true,e:'نعم، جتا(−هـ) = جتا هـ.'},
-   {t:'b',q:'الفترة الأساسية للاقترانين جا هـ وجتا هـ متساوية.',a:true,e:'نعم، كلاهما 360°.'},
-   {t:'b',q:'اتساع الاقتران جا هـ يساوي 2.',a:false,e:'خطأ، اتساعه = 1.'},
-   {t:'b',q:'منحنى جا هـ يمر بنقطة الأصل.',a:true,e:'نعم، جا 0° = 0.'},
-   {t:'b',q:'منحنى جتا هـ يمر بنقطة الأصل.',a:false,e:'خطأ، جتا 0° = 1، المنحنى لا يمر بالأصل.'},
-   {t:'b',q:'الاقتران جا هـ متناظر بالنسبة لنقطة الأصل.',a:true,e:'نعم، لأنه دالة فردية.'},
-   {t:'b',q:'الاقتران جتا هـ متناظر بالنسبة لمحور الصادات.',a:true,e:'نعم، لأنه دالة زوجية.'},
-   {t:'f',q:'أكبر قيمة يأخذها جا هـ = ____، عند هـ = ____.',a:'1، 90°',e:'جا 
+// =====================================================================
+// STATE
+// =====================================================================
+var curUnit=-1, curLesson=-1, curQ=0, score=0, wrong=0;
+var answered=false, record=[];
+
+// =====================================================================
+// NAVIGATION
+// =====================================================================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showLanding(){ showScreen('landing'); curUnit=-1; curLesson=-1; }
+function openUnit(i){
+  curUnit=i;
+  var u=DATA[i];
+  document.getElementById('uTitle').textContent=u.num+': '+u.name;
+  document.getElementById('uSub').textContent='اختر درساً للبدء';
+  var lst=document.getElementById('lessonsList');
+  lst.innerHTML='';
+  u.lessons.forEach(function(l,j){
+    lst.innerHTML+='<div class="lesson-card" onclick="openLesson('+j+')">'+
+      '<div class="lc-num">'+(j+1)+'</div>'+
+      '<div class="lc-info"><div class="lc-title">'+l.title+'</div>'+
+      '<div class="lc-meta">'+l.num+' &bull; '+l.qs.length+' سؤال</div></div>'+
+      '<div class="lc-arrow">&#8592;</div></div>';
+  });
+  showScreen('unitPage');
+}
+function showUnit(){ openUnit(curUnit); }
+function openLesson(j){
+  curLesson=j; curQ=0; score=0; wrong=0; answered=false; record=[];
+  var l=DATA[curUnit].lessons[j];
+  document.getElementById('lTitle').textContent=l.title;
+  updateScoreDisplay();
+  renderQ();
+  showScreen('lessonPage');
+}
+function restartLesson(){ openLesson(curLesson); }
+
+// =====================================================================
+// QUESTION RENDERING
+// =====================================================================
+function updateScoreDisplay(){
+  document.getElementById('sBadge').textContent='✓ '+score;
+  document.getElementById('wBadge').textContent='✗ '+wrong;
+}
+function renderQ(){
+  var qs=DATA[curUnit].lessons[curLesson].qs;
+  var total=qs.length;
+  var pct=Math.round((curQ/total)*100);
+  document.getElementById('qCtr').textContent='السؤال '+(curQ+1)+' من '+total;
+  document.getElementById('qPct').textContent=pct+'%';
+  document.getElementById('pFill').style.width=pct+'%';
+  answered=false;
+  var q=qs[curQ];
+  var typeLbl={m:'اختيار متعدد',b:'صح أم خطأ',f:'أكمل الفراغ'};
+  var typeCls={m:'type-mcq',b:'type-tf',f:'type-fill'};
+  var html='<div class="question-box">'+
+    '<div class="q-number">السؤال '+(curQ+1)+'</div>'+
+    '<span class="q-type-badge '+typeCls[q.t]+'">'+typeLbl[q.t]+'</span>'+
+    '<div class="q-text">'+q.q+'</div>';
+  if(q.t==='m'){
+    html+='<div class="options">';
+    var ltrs=['أ','ب','ج','د'];
+    q.o.forEach(function(opt,i){
+      html+='<div class="option" id="opt'+i+'" onclick="selectMCQ('+i+')">'+
+        '<div class="opt-letter">'+ltrs[i]+'</div>'+opt+'</div>';
+    });
+    html+='</div>';
+  } else if(q.t==='b'){
+    html+='<div class="tf-buttons">'+
+      '<div class="tf-btn" id="tfT" onclick="selectTF(true)">✓ صح</div>'+
+      '<div class="tf-btn" id="tfF" onclick="selectTF(false)">✗ خطأ</div>'+
+      '</div>';
+  } else {
+    html+='<input class="fill-input" id="fillInp" type="text" placeholder="اكتب إجابتك هنا..." />';
+  }
+  html+='<div class="feedback-box" id="fbBox"></div>';
+  html+='<div class="action-btns">'+
+    '<button class="btn-hint" onclick="showHint()">💡 تلميح</button>'+
+    '<button class="btn-check" id="btnCheck" onclick="checkAnswer()">التحقق</button>'+
+    '<button class="btn-next" id="btnNext" style="display:none" onclick="nextQ()">التالي &#8592;</button>'+
+    '</div></div>';
+  document.getElementById('qArea').innerHTML=html;
+}
+
+var selMCQ=-1, selTF=null;
+
+function selectMCQ(i){
+  if(answered) return;
+  selMCQ=i;
+  document.querySelectorAll('.option').forEach(function(o){o.classList.remove('selected')});
+  document.getElementById('opt'+i).classList.add('selected');
+}
+function selectTF(v){
+  if(answered) return;
+  selTF=v;
+  document.getElementById('tfT').classList.remove('selected');
+  document.getElementById('tfF').classList.remove('selected');
+  document.getElementById(v?'tfT':'tfF').classList.add('selected');
+}
+function showHint(){
+  var q=DATA[curUnit].lessons[curLesson].qs[curQ];
+  var fb=document.getElementById('fbBox');
+  fb.className='feedback-box correct show';
+  fb.innerHTML='&#128161; <strong>تلميح:</strong> '+q.e;
+}
+function checkAnswer(){
+  if(answered) return;
+  var q=DATA[curUnit].lessons[curLesson].qs[curQ];
+  var correct=false, userAns='';
+  if(q.t==='m'){
+    if(selMCQ===-1){alert('الرجاء اختيار إجابة');return;}
+    correct=(selMCQ===q.a);
+    userAns=q.o[selMCQ];
+    document.querySelectorAll('.option').forEach(function(o){o.classList.add('disabled')});
+    document.getElementById('opt'+q.a).classList.add('correct');
+    if(!correct) document.getElementById('opt'+selMCQ).classList.add('wrong');
+    selMCQ=-1;
+  } else if(q.t==='b'){
+    if(selTF===null){alert('الرجاء اختيار صح أو خطأ');return;}
+    correct=(selTF===q.a);
+    userAns=selTF?'صح':'خطأ';
+    ['tfT','tfF'].forEach(function(id){document.getElementById(id).classList.add('disabled')});
+    document.getElementById(q.a?'tfT':'tfF').classList.add('correct');
+    if(!correct) document.getElementById(selTF?'tfT':'tfF').classList.add('wrong');
+    selTF=null;
+  } else {
+    var inp=document.getElementById('fillInp');
+    userAns=inp.value.trim();
+    if(!userAns){alert('الرجاء كتابة الإجابة');return;}
+    var norm=function(s){return s.replace(/\s/g,'').replace(/°/g,'').toLowerCase()};
+    correct=(norm(userAns)===norm(q.a));
+    inp.className='fill-input '+(correct?'correct':'wrong');
+    inp.disabled=true;
+    if(!correct){
+      var hint=document.createElement('div');
+      hint.style.cssText='margin-top:8px;font-size:.85rem;color:#6ee7b7';
+      hint.innerHTML='الإجابة الصحيحة: <strong>'+q.a+'</strong>';
+      inp.parentNode.insertBefore(hint,inp.nextSibling);
+    }
+  }
+  if(correct) score++; else wrong++;
+  updateScoreDisplay();
+  record.push({q:q.q,ua:userAns,ca:q.t==='m'?q.o[q.a]:q.t==='b'?(q.a?'صح':'خطأ'):q.a,ok:correct,e:q.e});
+  var fb=document.getElementById('fbBox');
+  fb.className='feedback-box '+(correct?'correct':'wrong')+' show';
+  fb.innerHTML=correct?'&#9989; إجابة صحيحة! '+q.e:'&#10060; إجابة خاطئة. '+q.e;
+  answered=true;
+  document.getElementById('btnNext').style.display='inline-block';
+  document.getElementById('btnCheck').textContent=correct?'✓ صحيح!':'✗ خطأ';
+  document.getElementById('btnCheck').style.background=correct?'var(--green)':'var(--red)';
+  document.getElementById('btnCheck').style.boxShadow=correct?'0 4px 20px rgba(16,185,129,.4)':'0 4px 20px rgba(239,68,68,.3)';
+}
+function nextQ(){
+  var qs=DATA[curUnit].lessons[curLesson].qs;
+  curQ++;
+  if(curQ>=qs.length){ showResults(); return; }
+  renderQ();
+}
+
+// =====================================================================
+// RESULTS
+// =====================================================================
+function showResults(){
+  var total=DATA[curUnit].lessons[curLesson].qs.length;
+  var pct=Math.round((score/total)*100);
+  document.getElementById('rC').textContent=score;
+  document.getElementById('rW').textContent=wrong;
+  document.getElementById('rT').textContent=total;
+  document.getElementById('rPct').textContent=pct+'%';
+  var icon='🏆',title='ممتاز!',sub='أداء رائع، استمر!';
+  if(pct<50){icon='💪';title='حاول مجدداً';sub='مراجعة الدرس ستساعدك كثيراً.';}
+  else if(pct<75){icon='📚';title='جيد!';sub='تقدم جيد، يمكنك تحسين أدائك أكثر.';}
+  else if(pct<90){icon='⭐';title='جيد جداً!';sub='أداء ممتاز، أنت في الطريق الصحيح!';}
+  document.getElementById('rIcon').textContent=icon;
+  document.getElementById('rTitle').textContent=title;
+  document.getElementById('rSub').textContent=sub+' نتيجتك: '+score+'/'+total+' ('+pct+'%)';
+  var rev=document.getElementById('revArea');
+  rev.innerHTML='<div class="sum-title">&#128203; مراجعة الإجابات</div>';
+  record.forEach(function(r,i){
+    rev.innerHTML+='<div class="rev-item">'+
+      '<div class="rev-icon">'+(r.ok?'✅':'❌')+'</div>'+
+      '<div><div class="rev-q">'+(i+1)+'. '+r.q+'</div>'+
+      '<div class="rev-a '+(r.ok?'c':'w')+'">إجابتك: '+r.ua+'</div>'+
+      (r.ok?'':'<div class="rev-a c">الصحيحة: '+r.ca+'</div>')+
+      '<div class="rev-a">'+r.e+'</div></div></div>';
+  });
+  showScreen('resultsPage');
+}
+</script>
+
+</body>
+</html>
